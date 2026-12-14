@@ -21,24 +21,27 @@ a{color:#1e5ac6}a:hover{color:#123069}
 .tab{transition:transform .15s}.tab:hover{transform:translateY(-2px)}.tab:focus-visible{outline:2px solid #1e5ac6!important}
 .kb{animation:kb 10s ease-out both}@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}} .reel{scroll-snap-type:x mandatory}.reel > figure{scroll-snap-align:start}
 :focus-visible{outline:2px solid #1e5ac6;outline-offset:2px}
+.topnav::-webkit-scrollbar{display:none} @media (max-width:1340px){.topnav{gap:4px 12px!important;font-size:13px!important}} @media (max-width:900px){.topbar{flex-wrap:wrap!important}.topnav{order:3;flex-basis:100%!important;justify-content:flex-start!important}.topcta{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important;animation:none!important}}
 </style>
 </helmet>
 <div style="min-height: 100vh; background: #f6f9fc">
 <header style="background: #ffffff; position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 0 #d5deea">
-<div style="max-width: 1360px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
-<a href="Main.dc.html" aria-label="กรมสรรพสามิต หน้าแรก" style="display: flex"><img src="/_blob/3d5ca0943d50b51dc2208c72b47eef98" alt="กรมสรรพสามิต The Excise Department" style="height: 46px; width: auto"></a>
-<nav aria-label="หลัก" style="flex: 1 1 640px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 26px; font-family: 'Noto Sans Thai', sans-serif; font-size: 15px; font-weight: 700; line-height: 1.6">
-<a href="DG.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">สารจากอธิบดี</a>
+<div class="topbar" style="max-width: 1400px; margin: 0 auto; padding: 12px 28px; display: flex; flex-wrap: nowrap; align-items: center; gap: 12px 20px">
+<a href="Main.dc.html" aria-label="กรมสรรพสามิต หน้าแรก" style="display: flex"><img src="/_blob/3d5ca0943d50b51dc2208c72b47eef98" alt="กรมสรรพสามิต The Excise Department" style="height: 44px; width: auto"></a>
+<nav class="topnav" aria-label="หลัก" style="flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: safe center; align-items: center; gap: 4px 18px; font-family: 'Noto Sans Thai', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.6">
+<a href="DG.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">สารอธิบดี</a>
 <a href="Why.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">ทำไมต้องเปลี่ยน</a>
 <a href="Strategy.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">5 ยุทธศาสตร์</a>
 <a href="Reform.dc.html" aria-current="page" style="color: #1e5ac6; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 #1e5ac6">5 เรื่องสำคัญ</a>
 <a href="Roadmap.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">Roadmap 5 ปี</a>
+<a href="Risk.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">ความเสี่ยง</a>
 <a href="Action.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">Balance in action</a>
+<a href="Learning.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">Learning BALANCE</a>
 </nav>
-<div style="display: flex; gap: 10px; align-items: center">
-<a class="ghost" href="https://excisebalanceplanner.vercel.app/#kpis" target="_blank" rel="noopener" style="background: #eaf0f9; color: #123069; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 999px; white-space: nowrap">KPI Scoreboard ↗</a>
-<a class="btn" href="/_blob/e6a7701a06c03d54c05adf4016dad873" target="_blank" rel="noopener" style="background: #1e5ac6; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 999px; white-space: nowrap">ดาวน์โหลดแผน</a>
+<div class="topcta" style="flex: 0 0 auto; display: flex; gap: 8px; align-items: center">
+<a class="ghost" href="https://excisebalanceplanner.vercel.app/#kpis" target="_blank" rel="noopener" style="background: #eaf0f9; color: #123069; text-decoration: none; font-weight: 700; font-size: 13px; padding: 9px 14px; border-radius: 999px; white-space: nowrap">KPI Scoreboard ↗</a>
+<a class="btn" href="/_blob/e6a7701a06c03d54c05adf4016dad873" target="_blank" rel="noopener" style="background: #1e5ac6; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 9px 14px; border-radius: 999px; white-space: nowrap">ดาวน์โหลดแผน</a>
 </div>
 </div>
 </header>
@@ -409,7 +412,7 @@ a{color:#1e5ac6}a:hover{color:#123069}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9900}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10050}}'>
 class Component extends DCLogic {
   renderVals() { return {}; }
 }

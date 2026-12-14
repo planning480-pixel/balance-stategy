@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Learning BALANCE</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&amp;family=Noto+Sans+Thai:wght@400;700&amp;family=Arimo:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f9fc;color:#2d3648;font-family:"Arimo","Noto Sans Thai",system-ui,sans-serif}
+h1,h2,h3{font-family:"Kanit","Noto Sans Thai",system-ui,sans-serif;font-weight:700;margin:0}
+p{margin:0}
+a{color:#1e5ac6}a:hover{color:#123069}
+.btn{transition:background .15s,transform .15s}.btn:hover{background:#123069!important;color:#fff!important;transform:translateY(-1px)}
+.ghost:hover{background:#d5deea!important}
+.news:hover{background:#d5deea!important} .next:hover .arrow{background:#ffd278!important}
+.tab{transition:transform .15s}.tab:hover{transform:translateY(-2px)}.tab:focus-visible{outline:2px solid #1e5ac6!important}
+.kb{animation:kb 10s ease-out both}@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}} .reel{scroll-snap-type:x mandatory}.reel > figure{scroll-snap-align:start}
+:focus-visible{outline:2px solid #1e5ac6;outline-offset:2px}
+.topnav::-webkit-scrollbar{display:none} @media (max-width:1340px){.topnav{gap:4px 12px!important;font-size:13px!important}} @media (max-width:900px){.topbar{flex-wrap:wrap!important}.topnav{order:3;flex-basis:100%!important;justify-content:flex-start!important}.topcta{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important;animation:none!important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #f6f9fc">
+<header style="background: #ffffff; position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 0 #d5deea">
+<div class="topbar" style="max-width: 1400px; margin: 0 auto; padding: 12px 28px; display: flex; flex-wrap: nowrap; align-items: center; gap: 12px 20px">
+<a href="Main.dc.html" aria-label="กรมสรรพสามิต หน้าแรก" style="display: flex"><img src="/_blob/3d5ca0943d50b51dc2208c72b47eef98" alt="กรมสรรพสามิต The Excise Department" style="height: 44px; width: auto"></a>
+<nav class="topnav" aria-label="หลัก" style="flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: safe center; align-items: center; gap: 4px 18px; font-family: 'Noto Sans Thai', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.6">
+<a href="DG.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">สารอธิบดี</a>
+<a href="Why.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">ทำไมต้องเปลี่ยน</a>
+<a href="Strategy.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">5 ยุทธศาสตร์</a>
+<a href="Reform.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">5 เรื่องสำคัญ</a>
+<a href="Roadmap.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">Roadmap 5 ปี</a>
+<a href="Risk.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">ความเสี่ยง</a>
+<a href="Action.dc.html" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">Balance in action</a>
+<a href="Learning.dc.html" aria-current="page" style="color: #1e5ac6; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 #1e5ac6">Learning BALANCE</a>
+</nav>
+<div class="topcta" style="flex: 0 0 auto; display: flex; gap: 8px; align-items: center">
+<a class="ghost" href="https://excisebalanceplanner.vercel.app/#kpis" target="_blank" rel="noopener" style="background: #eaf0f9; color: #123069; text-decoration: none; font-weight: 700; font-size: 13px; padding: 9px 14px; border-radius: 999px; white-space: nowrap">KPI Scoreboard ↗</a>
+<a class="btn" href="/_blob/e6a7701a06c03d54c05adf4016dad873" target="_blank" rel="noopener" style="background: #1e5ac6; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 9px 14px; border-radius: 999px; white-space: nowrap">ดาวน์โหลดแผน</a>
+</div>
+</div>
+</header>
+<section style="position: relative; height: 600px; overflow: hidden; background: #123069">
+<img class="kb" src="/_blob/c93327de205c0e54cc8379f0d4301695" alt="เจ้าหน้าที่สรรพสามิตประชุมและเรียนรู้ร่วมกันหน้าจอแดชบอร์ด" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%">
+<span style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,48,105,0.92) 0%, rgba(18,48,105,0.7) 45%, rgba(18,48,105,0.05) 85%)"></span>
+<div style="position: relative; height: 100%; box-sizing: border-box; max-width: 1240px; margin: 0 auto; padding: 56px 32px; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; color: #ffffff">
+<p style="font-size: 15px"><a href="Main.dc.html" style="color: #ffd278; text-decoration: none; font-weight: 700">หน้าแรก</a> › Learning BALANCE</p>
+<h1 style="font-size: clamp(44px, 6.2vw, 86px); line-height: 1.08; max-width: 900px; letter-spacing: -0.01em">Learning BALANCE</h1>
+<p style="font-size: 20px; line-height: 1.6; max-width: 640px">เรียนแผนยุทธศาสตร์แบบสนุก ดูวิดีโอสั้น แล้วเล่นภารกิจ 5 ด่าน จากง่ายไปยาก เก็บ XP และเหรียญตราครบทั้ง BA · LA · N · C · E</p>
+</div>
+</section>
+<section style="padding: 72px 0 24px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: center">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 16px; font-weight: 700; color: #1e5ac6">เริ่มที่นี่ · ดูก่อน 1 คลิป</p>
+<h2 style="font-size: clamp(28px, 3vw, 38px); line-height: 1.3; color: #123069">เข้าใจ BALANCE ในวิดีโอเดียว</h2>
+<p style="font-size: 18px; line-height: 1.7">ดูวิดีโอให้จบ แล้วเลื่อนลงไปเล่นภารกิจ ด่านแรกใช้เวลาไม่ถึง 3 นาที</p>
+<a href="https://youtu.be/NTrTVQrSUfo" target="_blank" rel="noopener" style="font-weight: 700; font-size: 16px">เปิดดูบน YouTube ↗</a>
+</div>
+<div style="flex: 1.6 1 560px; min-width: 0; border-radius: 16px; overflow: hidden; background: #123069; aspect-ratio: 16 / 9; position: relative">
+<sc-if value="{{ showPreview }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ play }}" aria-label="เล่นวิดีโอ BALANCE" style="all: unset; cursor: pointer; position: absolute; inset: 0; background-image: url(https://i.ytimg.com/vi/NTrTVQrSUfo/hqdefault.jpg), url(/_blob/c93327de205c0e54cc8379f0d4301695); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center">
+<span style="position: absolute; inset: 0; background: rgba(18,48,105,0.25)"></span>
+<span style="position: relative; width: 92px; height: 92px; border-radius: 999px; background: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.25)"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="#123069"><path d="M8 5v14l11-7z"/></svg></span>
+<span style="position: absolute; left: 20px; bottom: 16px; background: #123069; color: #ffffff; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px">▶ กดเพื่อเล่น</span>
+</button>
+</sc-if>
+<sc-if value="{{ showVideo }}" hint-placeholder-val="{{ false }}">
+<iframe src="https://www.youtube-nocookie.com/embed/NTrTVQrSUfo?autoplay=1&amp;rel=0" title="วิดีโอ BALANCE" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe>
+</sc-if>
+</div>
+</div>
+</section>
+<section id="course" style="padding: 56px 0 72px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 48px; align-items: flex-end">
+<h2 style="flex: 1 1 520px; font-size: clamp(28px, 3vw, 38px); line-height: 1.3; color: #123069">ภารกิจ BALANCE 5 ด่าน</h2>
+<p style="flex: 1 1 360px; font-size: 16px; line-height: 1.6">อ่านบทเรียน 1 นาที แล้วตอบคำถาม ถูกข้อละ 10 XP ตอบถูก 60% ขึ้นไปเพื่อปลดล็อกด่านถัดไป</p>
+</div>
+<div style="background: #123069; color: #ffffff; border-radius: 16px; padding: 22px 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 150px"><span style="font-size: 13px; color: #d5deea">ระดับของคุณ</span><b style="font-family: Kanit, sans-serif; font-size: 24px; color: #ffd278">{{ rank }}</b></div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px">{{ xp }} / {{ total }} XP · ผ่าน {{ done }} จาก 5 ด่าน</span><span style="height: 12px; background: #2c4a86; border-radius: 999px; overflow: hidden"><span style="display: block; height: 100%; width: {{ pct }}; background: #ffd278"></span></span></div>
+<div style="display: flex; gap: 8px" aria-label="เหรียญตรา">
+<sc-for list="{{ badges }}" as="b" hint-placeholder-count="5">
+<span title="{{ b.label }}" aria-label="{{ b.label }}" style="width: 44px; height: 44px; border-radius: 999px; background: {{ b.bg }}; color: {{ b.fg }}; font-family: Kanit, sans-serif; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ b.letter }}</span>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px">
+<sc-for list="{{ levels }}" as="lv" hint-placeholder-count="5">
+<button class="tab" onClick="{{ lv.pick }}" aria-disabled="{{ lv.locked }}" style="all: unset; cursor: {{ lv.cursor }}; opacity: {{ lv.dim }}; background: {{ lv.bg }}; color: {{ lv.fg }}; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 0 4px 0 {{ lv.color }}">
+<span style="font-size: 13px; color: {{ lv.sub }}">{{ lv.diff }}</span>
+<b style="font-family: Kanit, sans-serif; font-size: 19px; line-height: 1.3">{{ lv.title }}</b>
+<span style="align-self: flex-start; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: {{ lv.chipBg }}; color: {{ lv.chipFg }}">{{ lv.status }}</span>
+</button>
+</sc-for>
+</div>
+<div style="background: #ffffff; border-radius: 16px; padding: 28px 30px; display: flex; flex-direction: column; gap: 18px; box-shadow: inset 6px 0 0 {{ cur.color }}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline"><h3 style="font-size: 26px; color: #123069">ด่าน {{ cur.n }}: {{ cur.title }}</h3><span style="font-size: 14px; color: #485466">{{ cur.diff }} · Podcast และวิดีโอประกอบ เร็ว ๆ นี้</span></div>
+<sc-if value="{{ inLesson }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 16px; color: #485466">เป้าหมายด่านนี้: <b style="color: #123069">{{ cur.goal }}</b></p>
+<div style="background: #f6f9fc; border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px">
+<b style="color: #1e5ac6">บทเรียน 1 นาที</b>
+<sc-for list="{{ cur.points }}" as="pt" hint-placeholder-count="3">
+<p style="font-size: 17px; line-height: 1.6; padding-left: 22px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; color: #1e5ac6; font-weight: 700">✓</span>{{ pt }}</p>
+</sc-for>
+</div>
+<button class="btn" onClick="{{ start }}" style="all: unset; cursor: pointer; align-self: flex-start; background: #1e5ac6; color: #ffffff; font-weight: 700; font-size: 17px; padding: 14px 26px; border-radius: 999px">เริ่มตอบคำถาม →</button>
+</div>
+</sc-if>
+<sc-if value="{{ inQuiz }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 14px; font-weight: 700; color: #1e5ac6">ข้อ {{ qNum }} จาก {{ qTotal }}</p>
+<p style="font-family: Kanit, sans-serif; font-size: 23px; line-height: 1.45; color: #123069">{{ qText }}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px">
+<sc-for list="{{ options }}" as="o" hint-placeholder-count="4">
+<button onClick="{{ o.pick }}" style="all: unset; cursor: pointer; background: {{ o.bg }}; border-radius: 12px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; box-shadow: inset 0 0 0 2px {{ o.bd }}; font-size: 16px; line-height: 1.5"><b style="flex: 0 0 30px; height: 30px; border-radius: 999px; background: #eaf0f9; color: #123069; display: flex; align-items: center; justify-content: center">{{ o.mark }}</b><span>{{ o.text }}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{ answered }}" hint-placeholder-val="{{ false }}">
+<div style="background: {{ fbBg }}; border-radius: 12px; padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 4px"><b style="color: {{ fbFg }}; font-size: 18px">{{ fbTitle }}</b><p style="font-size: 16px; line-height: 1.55">{{ explain }}</p></div>
+<button class="btn" onClick="{{ next }}" style="all: unset; cursor: pointer; background: #123069; color: #ffffff; font-weight: 700; font-size: 16px; padding: 12px 22px; border-radius: 999px">{{ nextLabel }} →</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ inResult }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<span style="flex: 0 0 84px; height: 84px; border-radius: 999px; background: {{ cur.color }}; color: #ffffff; font-family: Kanit, sans-serif; font-size: 40px; font-weight: 700; display: flex; align-items: center; justify-content: center">★</span>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 6px"><b style="font-family: Kanit, sans-serif; font-size: 26px; color: #123069">{{ resultTitle }}</b><p style="font-size: 17px; line-height: 1.6">{{ resultText }}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button class="ghost" onClick="{{ again }}" style="all: unset; cursor: pointer; background: #eaf0f9; color: #123069; font-weight: 700; font-size: 16px; padding: 12px 22px; border-radius: 999px">เล่นด่านนี้อีกครั้ง</button>
+<sc-if value="{{ showNext }}" hint-placeholder-val="{{ false }}">
+<button class="btn" onClick="{{ goNext }}" style="all: unset; cursor: pointer; background: #1e5ac6; color: #ffffff; font-weight: 700; font-size: 16px; padding: 12px 22px; border-radius: 999px">ไปด่านถัดไป →</button>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+<p style="font-size: 13px; color: #485466">คำถามทั้งหมดอ้างอิงเนื้อหาในแผน BALANCE และหน้าต่าง ๆ ของเว็บไซต์นี้ · ความคืบหน้าบันทึกไว้ในเบราว์เซอร์ของคุณเท่านั้น</p>
+</div>
+</section>
+<section style="padding: 0 0 80px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px">
+<div style="background: #eaf0f9; border-radius: 16px; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 6px"><b style="font-family: Kanit, sans-serif; font-size: 24px; color: #123069">เร็ว ๆ นี้: Podcast และวิดีโอประจำด่าน</b><p style="font-size: 16px; line-height: 1.6">แต่ละด่านจะมีคลิปสั้นและ Podcast ให้ฟังระหว่างเดินทาง เพื่อเรียนรู้ BALANCE ได้ทุกที่</p></div>
+<a class="ghost" href="https://excisebalanceplanner.vercel.app/#kpis" target="_blank" rel="noopener" style="background: #ffffff; color: #123069; text-decoration: none; font-weight: 700; padding: 12px 20px; border-radius: 999px">ลองติดตาม KPI จริง ↗</a>
+</div>
+</div>
+</section>
+<section style="padding: 0 0 80px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px">
+<a class="next" href="Main.dc.html" style="background: #123069; color: #ffffff; text-decoration: none; border-radius: 16px; padding: 32px 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<span style="flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; color: #ffd278; font-weight: 700">ตอนถัดไป</span><span style="font-family: Kanit, sans-serif; font-size: 30px; font-weight: 700; line-height: 1.3">กลับหน้าแรก</span><span style="font-size: 16px; line-height: 1.5">อ่านครบทุกเรื่องแล้ว เปิดแผนฉบับเต็ม หรือติดตามผลที่ KPI Scoreboard</span></span>
+<span class="arrow" style="flex: 0 0 60px; height: 60px; border-radius: 999px; background: #ffffff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#123069" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+</a>
+</div>
+</section>
+<footer style="background: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; font-size: 13px; color: #485466">
+<img src="/_blob/3d5ca0943d50b51dc2208c72b47eef98" alt="กรมสรรพสามิต" style="height: 40px; width: auto">
+<p style="flex: 1 1 360px">แผนยุทธศาสตร์กรมสรรพสามิต พ.ศ. 2570–2574 · BALANCE · Balance Today for Sustainable Tomorrow</p>
+<a href="Main.dc.html" style="font-weight: 700; font-size: 15px">กลับหน้าแรก</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.D = {"levels": [{"title": "รู้จัก BALANCE", "diff": "ด่าน 1 · ง่าย", "badge": "BA", "color": "#2aa755", "goal": "รู้ว่าแผนชื่ออะไร ครอบคลุมช่วงไหน และยึดหลักคิดอะไร", "points": ["BALANCE = Balance Today for Sustainable Tomorrow แผนยุทธศาสตร์กรม ปี 2570–2574", "หลักคิดนำทาง 5 ข้อ: ผาสุก · โปร่งใส · เป็นธรรม · แม่นยำ · เรียบง่าย", "ทุกยุทธศาสตร์เดินไปด้วยวิธีทำงานแบบ EXerCISE: One Goal, One Team, One Culture"], "qs": [["BALANCE ย่อมาจากแนวคิดใด", ["Balance Budget for Stable Economy", "Balance Today for Sustainable Tomorrow", "Better Administration for Lasting Change", "Balance Tax and Customs"], 1, "BALANCE: Balance Today for Sustainable Tomorrow สร้างสมดุลวันนี้ เพื่อความยั่งยืนของวันพรุ่งนี้"], ["แผน BALANCE ครอบคลุมช่วงปีใด", ["2566–2570", "2568–2572", "2570–2574", "2575–2579"], 2, "แผนยุทธศาสตร์ 5 ปี ปี 2570–2574 โดยปี 2570 เป็นปีแรกของแผน"], ["ข้อใด “ไม่ใช่” หลักคิดนำทางของแผน", ["ผาสุก", "โปร่งใส", "รวดเร็วทันใจ", "เรียบง่าย"], 2, "หลักคิดนำทาง 5 ข้อคือ ผาสุก โปร่งใส เป็นธรรม แม่นยำ และเรียบง่าย"], ["วิธีทำงาน (Ways of Working) ที่ทุกยุทธศาสตร์ใช้ร่วมกันชื่ออะไร", ["EXerCISE", "SMART EXCISE", "EASE Excise", "PQT Model"], 0, "EXerCISE คือการขับเคลื่อนสังคมและองค์กร ด้วยพลังแห่งวินัยและความเป็นมืออาชีพ"]]}, {"title": "5 ยุทธศาสตร์ 5 ตัวอักษร", "diff": "ด่าน 2 · ง่าย", "badge": "LA", "color": "#224a91", "goal": "จับคู่ตัวอักษร BA · LA · N · C · E กับสิ่งที่แต่ละเสาทำ", "points": ["BA นโยบายภาษี: รายได้มั่นคง นโยบายสร้างสมดุล · LA คน: เก่ง ดี มีสุข พร้อมปรับตัว", "N เทคโนโลยี: AI Data เพิ่มผลิตภาพงาน · C กฎหมาย: ทันโลก ตรวจ ปราบเชิงรุก", "E บริการ: ง่าย โปร่งใส ไร้ทุจริต · ทั้งแผนมี 5 ยุทธศาสตร์ 18 กลยุทธ์ 14 KPI"], "qs": [["ตัว N ใน BALANCE หมายถึงอะไร", ["New Tax Base", "National Revenue", "Next-generation Technology", "Network Enforcement"], 2, "N = Next-generation Technology ใช้ AI และข้อมูลเพิ่มผลิตภาพงาน"], ["“กฎหมายทันโลก ตรวจ ปราบเชิงรุก” คือจุดเน้นของยุทธศาสตร์ใด", ["C", "E", "BA", "LA"], 0, "C = Compliance ดูแลกฎหมาย การตรวจสอบภาษี และการป้องกันปราบปราม"], ["แผน BALANCE มีกี่ยุทธศาสตร์ กลยุทธ์ และ KPI", ["5 / 14 / 18", "5 / 18 / 14", "4 / 18 / 12", "6 / 20 / 14"], 1, "5 ยุทธศาสตร์ 18 กลยุทธ์ และ 14 KPI"], ["LA เน้นเรื่องใด", ["รายได้มั่นคง", "บริการง่าย ไร้ทุจริต", "คนเก่ง ดี มีสุข พร้อมปรับตัว", "AI Data"], 2, "LA = Learning & Adaptable People ยุทธศาสตร์ด้านคน"], ["KPI ข้อใดเป็นของยุทธศาสตร์ E", ["คะแนน ITA ≥ 93", "Audit Hit Rate ≥ 60%", "Future Skills Readiness ≥ 90%", "รายได้ตามเป้า MTFF 100%"], 0, "E วัดด้วยผลประเมิน PMQA 4.0 ≥ 470 และคะแนน ITA ≥ 93"]]}, {"title": "เชื่อม STI-DEE ของกระทรวงการคลัง", "diff": "ด่าน 3 · ปานกลาง", "badge": "N", "color": "#839099", "goal": "เข้าใจว่า BALANCE รับลูกนโยบาย MOF Transformation อย่างไร", "points": ["STI = ทรานส์ฟอร์มนโยบาย: Stabilize Today · Transition Now · Invest for Tomorrow", "DEE = ทรานส์ฟอร์มวิธีทำงาน: Disclosure & Transparency · Easy · Efficiency & Effectiveness", "เป้าประเทศ: เติบโต 3%+ ลงทุน 30% ของ GDP และขีดความสามารถแข่งขัน Top 20 ของโลก"], "qs": [["S ใน STI ย่อมาจากอะไร", ["Smart Tax", "Stabilize Today (ประคองวันนี้)", "Sustainable Society", "Single Taxpayer View"], 1, "S = Stabilize Today ประคองวันนี้ ลดความเหลื่อมล้ำ รักษาวินัยการคลัง"], ["DEE เป็นการทรานส์ฟอร์มด้านใด", ["นโยบายเศรษฐกิจมหภาค", "วิธีทำงานของคลังเพื่อประชาชน", "อัตราภาษี", "การค้าระหว่างประเทศ"], 1, "STI คือ Policy Transformation ส่วน DEE คือ Operation Transformation ทำให้คลังโปร่งใส ง่าย คุ้มค่า"], ["ยุทธศาสตร์ใดตอบ S, T และ I ครบทั้ง 3 ตัว", ["LA", "N", "BA", "E"], 2, "BA ใช้ภาษีรักษาฐานรายได้ หนุนการเปลี่ยนผ่าน และสร้างฐานใหม่เพื่ออนาคต"], ["“รัฐต้องหมุนตามประชาชน ไม่ใช่ให้ประชาชนหมุนตามรัฐ” คือหลักของตัวใด", ["Disclosure", "Easy", "Efficiency", "Transition"], 1, "Easy: ลดกฎเกณฑ์ที่ล้าสมัย ลดขั้นตอน ลดเอกสาร ใช้ดิจิทัลเป็นหลัก"], ["ตัวอย่างงานจริงของกรมที่ตอบโจทย์ Easy คือข้อใด", ["One Journey · One Form · Once Only", "เพิ่มอัตราภาษีน้ำมัน", "เพิ่มจำนวนแบบฟอร์ม", "ตรวจทุกรายทุกเดือน"], 0, "ผู้ประกอบการขอให้ยื่นข้อมูลครั้งเดียว ใช้ต่อได้ทุกธุรกรรม"]]}, {"title": "รายได้ และ 5 เรื่องสำคัญ", "diff": "ด่าน 4 · ปานกลาง", "badge": "C", "color": "#ff7800", "goal": "เข้าใจโจทย์รายได้ และทีม 5 ตำแหน่งที่ต้องเล่นไปพร้อมกัน", "points": ["รายได้ภาษี = ราคา × ปริมาณ × อัตราภาษี (PQT Model) กรมยกระดับด้านราคาและปริมาณได้โดยตรง", "เป้ารายได้ปี 2570 = 611,220 ล้านบาท ขณะที่ 55.85% ของรายได้มาจากน้ำมันและรถยนต์", "กองหน้า Revenue Resilient · กองกลาง HR และ Future Work · กองหลัง Smart Compliance และ Trusted Excise"], "qs": [["PQT Model คืออะไร", ["ราคา × ปริมาณ × อัตราภาษี", "แผน × คน × เทคโนโลยี", "ภาษี × ค่าปรับ × ดอกเบี้ย", "นโยบาย × คุณภาพ × เวลา"], 0, "รายได้ภาษี = Price × Quantity × Tax Rate"], ["ใน PQT ส่วนใดที่กรมยกระดับได้โดยตรง", ["อัตราภาษีเท่านั้น", "ราคาและปริมาณ", "ทั้งสามส่วนเท่ากัน", "ไม่มีส่วนใดเลย"], 1, "อัตราภาษีขึ้นกับนโยบายรัฐบาลและกระทรวงการคลัง ส่วนราคาและปริมาณทุกหน่วยงานช่วยยกระดับได้"], ["รายได้ของกรมกี่เปอร์เซ็นต์มาจากน้ำมันและรถยนต์", ["25.5%", "40.10%", "55.85%", "75.00%"], 2, "55.85% ฐานที่กำลังหดตัวจากการเปลี่ยนผ่านสู่รถยนต์ไฟฟ้า"], ["ใน 5 เรื่องสำคัญ ใครเล่น “กองหน้า”", ["Trusted Excise", "HR Transformation", "Revenue Resilient", "Smart Compliance"], 2, "กองหน้า Revenue Resilient รักษาฐาน ปรับโครงสร้าง และเปิดฐานภาษีใหม่"], ["หลักการของ Data-driven Enforcement คือข้อใด", ["จับให้ได้มากที่สุด", "พื้นที่ต่าง ความเสี่ยงต่าง มาตรการต้องต่าง", "ตรวจทุกร้านเท่ากัน", "รอให้มีผู้แจ้งก่อน"], 1, "ใช้ข้อมูลและ AI เลือกเป้าหมายตามความเสี่ยง ตั้งแต่ต้นน้ำ กลางน้ำ ถึงปลายน้ำ"]]}, {"title": "ความเสี่ยง และสถานการณ์จริง", "diff": "ด่าน 5 · ยาก", "badge": "E", "color": "#3db1f1", "goal": "คิดแบบนักบริหารความเสี่ยง และเลือกทางที่ดีที่สุดในสถานการณ์จริง", "points": ["ระดับความเสี่ยง = โอกาส × ผลกระทบ (1–25) สูงมาก 16–25 · สูง 9–15 · ปานกลาง 4–8 · ต่ำ 1–3", "ตอบสนองด้วย 4T: Take · Treat · Transfer · Terminate", "เฝ้าดูสัญญาณเตือน (KRI) ทุกเดือน และเตรียมสิ่งที่จะทำทันทีไว้ล่วงหน้า"], "qs": [["ความเสี่ยงองค์กรปี 2570 ข้อใดคะแนนสูงสุดก่อนควบคุม (25)", ["ทักษะบุคลากรไม่ทันเทคโนโลยี", "ภูมิรัฐศาสตร์ทำให้ราคาน้ำมันผันผวน", "เบิกจ่ายล่าช้า", "กฎหมายไม่ชัดเจน"], 1, "S4 ได้ 25 คะแนน เหตุอยู่นอกการควบคุมของกรม จึงยอมรับและควบคุม พร้อมแผนรองรับ"], ["ความเสี่ยงระดับ “สูงมาก” ผู้บริหารระดับสูงติดตามบ่อยแค่ไหน", ["รายปี", "รายไตรมาส", "รายเดือน", "เมื่อเกิดเหตุเท่านั้น"], 2, "สูงมาก ต้องจัดการทันที ติดตามรายเดือน และมีแผนรองรับเหตุ"], ["ข้อใด “ไม่ใช่” หลัก 4T", ["Take", "Treat", "Trust", "Terminate"], 2, "4T คือ Take ยอมรับ · Treat ลดหรือควบคุม · Transfer ถ่ายโอน · Terminate ยุติ"], ["สถานการณ์: รายได้สะสมต่ำกว่าประมาณการติดต่อกัน 2 ไตรมาส ควรทำอะไร", ["รอดูอีก 1 ปี", "ใช้ชุดมาตรการรักษารายได้ที่เตรียมไว้ และทบทวนจังหวะมาตรการที่ลดรายได้", "ยกเลิกทุกมาตรการเพื่อสุขภาพทันที", "ลดเป้ารายได้เอง"], 1, "นี่คือจุดเฝ้าระวังของ KRI รายได้ ซึ่งมีสิ่งที่ต้องทำทันทีกำหนดไว้แล้ว"], ["สถานการณ์: ผู้ประกอบการต้องยื่นเอกสารชุดเดิมซ้ำทุกครั้ง ควรแก้ด้วยหลักใด", ["Once-Only ยื่นข้อมูลครั้งเดียว", "เพิ่มเจ้าหน้าที่รับเอกสาร", "ให้ยื่นทางไปรษณีย์", "เพิ่มค่าธรรมเนียม"], 0, "Once-Only Principle ข้อมูลที่ยื่นแล้วต้องนำไปใช้ต่อได้ ลดภาระทั้งผู้ประกอบการและเจ้าหน้าที่"], ["สถานการณ์: สินค้าใหม่ไม่มีเกณฑ์ภาษี และคดีออนไลน์เพิ่ม 2 ไตรมาสติด ควรทำอะไร", ["ปล่อยไว้ก่อน", "ใช้ RIA และพื้นที่ทดลองด้านกฎระเบียบ พร้อมแลกเปลี่ยนข้อมูลกับแพลตฟอร์ม", "ห้ามขายออนไลน์ทั้งหมด", "ลดอัตราภาษีสินค้าเดิม"], 1, "เป็นสัญญาณเตือนของความเสี่ยงด้านกฎหมายและการปราบปราม มีแนวทางตอบสนองเตรียมไว้แล้ว"]]}], "ranks": [[0, "มือใหม่ BALANCE"], [60, "ผู้เรียนรู้"], [120, "นักวางแผน"], [180, "ผู้ขับเคลื่อน"], [240, "BALANCE Champion"]]};
+    this.state = { video: false, open: 0, phase: 'lesson', q: 0, picked: -1, right: 0, scores: this.D.levels.map(() => -1) };
+  }
+  componentDidMount() {
+    try { const s = JSON.parse(window.localStorage.getItem('balance-learning-v1') || 'null'); if (s && s.scores && s.scores.length === this.D.levels.length) this.setState({ scores: s.scores }); } catch (e) {}
+  }
+  save(scores) { try { window.localStorage.setItem('balance-learning-v1', JSON.stringify({ scores })); } catch (e) {} }
+  unlocked(i, scores) { if (i === 0) return true; const p = scores[i - 1], n = this.D.levels[i - 1].qs.length; return p >= Math.ceil(n * 0.6); }
+  openLevel(i) { if (!this.unlocked(i, this.state.scores)) return; this.setState({ open: i, phase: 'lesson', q: 0, picked: -1, right: 0 }); }
+  pick(k) {
+    if (this.state.picked !== -1) return;
+    const L = this.D.levels[this.state.open], ok = k === L.qs[this.state.q][2];
+    this.setState((s) => ({ picked: k, right: s.right + (ok ? 1 : 0) }));
+  }
+  next() {
+    const L = this.D.levels[this.state.open];
+    if (this.state.q + 1 < L.qs.length) { this.setState((s) => ({ q: s.q + 1, picked: -1 })); return; }
+    const scores = this.state.scores.slice();
+    scores[this.state.open] = Math.max(scores[this.state.open], this.state.right);
+    this.save(scores);
+    this.setState({ scores, phase: 'result' });
+  }
+  renderVals() {
+    const D = this.D, s = this.state, L = D.levels[s.open];
+    let xp = 0, done = 0, total = 0;
+    s.scores.forEach((v, i) => { total += D.levels[i].qs.length * 10; if (v > 0) xp += v * 10; if (v >= Math.ceil(D.levels[i].qs.length * 0.6)) done += 1; });
+    let rank = D.ranks[0][1]; D.ranks.forEach(([min, name]) => { if (xp >= min) rank = name; });
+    const levels = D.levels.map((lv, i) => {
+      const open = this.unlocked(i, s.scores), sc = s.scores[i], passed = sc >= Math.ceil(lv.qs.length * 0.6), active = i === s.open;
+      return {
+        n: i + 1, title: lv.title, diff: lv.diff, badge: lv.badge, color: lv.color,
+        status: passed ? ('ผ่านแล้ว ' + sc + '/' + lv.qs.length) : (open ? 'เล่นได้เลย' : 'ล็อก · ผ่านด่านก่อนหน้าก่อน'),
+        bg: active ? '#123069' : '#ffffff', fg: active ? '#ffffff' : '#2d3648', sub: active ? '#d5deea' : '#485466',
+        dim: open ? '1' : '0.5', cursor: open ? 'pointer' : 'not-allowed', locked: open ? 'false' : 'true',
+        chipBg: passed ? lv.color : (open ? '#eaf0f9' : '#d5deea'), chipFg: passed ? '#ffffff' : '#123069',
+        pick: () => this.openLevel(i)
+      };
+    });
+    const badges = D.levels.map((lv, i) => {
+      const got = s.scores[i] >= Math.ceil(lv.qs.length * 0.6);
+      return { letter: lv.badge, bg: got ? lv.color : '#2c4a86', fg: got ? '#ffffff' : '#8ea3c9', label: lv.title + (got ? ' · ได้เหรียญแล้ว' : ' · ยังไม่ได้') };
+    });
+    const Q = L.qs[Math.min(s.q, L.qs.length - 1)], answered = s.picked !== -1, ok = answered && s.picked === Q[2];
+    const options = Q[1].map((t, k) => {
+      let bg = '#ffffff', bd = '#d5deea', mark = String.fromCharCode(65 + k);
+      if (answered && k === Q[2]) { bg = '#e3f4e9'; bd = '#2aa755'; mark = '✓'; }
+      else if (answered && k === s.picked) { bg = '#fde8e8'; bd = '#d64545'; mark = '✕'; }
+      return { text: t, mark, bg, bd, pick: () => this.pick(k) };
+    });
+    const pass = s.right >= Math.ceil(L.qs.length * 0.6), hasNext = s.open + 1 < D.levels.length;
+    return {
+      showPreview: !s.video, showVideo: s.video, play: () => this.setState({ video: true }),
+      xp, total, rank, done, pct: Math.round((xp / total) * 100) + '%', badges, levels,
+      cur: { n: s.open + 1, title: L.title, diff: L.diff, goal: L.goal, color: L.color, points: L.points },
+      inLesson: s.phase === 'lesson', inQuiz: s.phase === 'quiz', inResult: s.phase === 'result',
+      start: () => this.setState({ phase: 'quiz', q: 0, picked: -1, right: 0 }),
+      qNum: s.q + 1, qTotal: L.qs.length, qText: Q[0], options, answered,
+      fbTitle: ok ? 'ถูกต้อง! +10 XP' : 'ยังไม่ใช่ ลองจำไว้นะ', fbBg: ok ? '#e3f4e9' : '#fde8e8', fbFg: ok ? '#1f7a3f' : '#b42323', explain: Q[3],
+      next: () => this.next(), nextLabel: s.q + 1 < L.qs.length ? 'ข้อต่อไป' : 'ดูผลด่านนี้',
+      resultTitle: pass ? 'ผ่านด่าน! ได้เหรียญ ' + L.badge : 'เกือบแล้ว ลองอีกครั้ง',
+      resultText: 'ตอบถูก ' + s.right + ' จาก ' + L.qs.length + ' ข้อ · ได้ ' + (s.right * 10) + ' XP' + (pass ? (hasNext ? ' · ปลดล็อกด่านถัดไปแล้ว' : ' · คุณเรียนครบทุกด่านแล้ว') : ' · ต้องถูกอย่างน้อย ' + Math.ceil(L.qs.length * 0.6) + ' ข้อเพื่อผ่าน'),
+      showNext: pass && hasNext, again: () => this.setState({ phase: 'lesson', q: 0, picked: -1, right: 0 }),
+      goNext: () => this.openLevel(s.open + 1)
+    };
+  }
+}
+</script>
+</body>
+</html>

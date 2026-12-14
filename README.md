@@ -2,17 +2,20 @@
 
 เว็บไซต์แนะนำแผนยุทธศาสตร์ BALANCE (Balance Today for Sustainable Tomorrow)
 เป็นเว็บแบบ static (HTML + CSS + JavaScript เล็กน้อย) ไม่ต้อง build ก่อน deploy
+ส่วนที่กดเล่นได้ (สไลด์หน้าแรก, 5 ยุทธศาสตร์, ภารกิจ Learning) ทำงานด้วย `dc-lite.js`
 
 ## หน้าในเว็บ
 | ไฟล์ | หน้า |
 |---|---|
 | `index.html` | หน้าแรก |
-| `dg.html` | สารจากอธิบดี |
+| `dg.html` | สารอธิบดี |
 | `why.html` | ทำไมต้องเปลี่ยน |
 | `strategy.html` | 5 ยุทธศาสตร์ |
 | `reform.html` | 5 เรื่องสำคัญ |
 | `roadmap.html` | Roadmap 5 ปี |
+| `risk.html` | ความเสี่ยง |
 | `action.html` | Balance in action |
+| `learning.html` | Learning BALANCE (วิดีโอ + ภารกิจ 5 ด่าน) |
 
 รูปและไฟล์ PDF อยู่ใน `assets/`
 

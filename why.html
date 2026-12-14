@@ -22,25 +22,28 @@ a{color:#1e5ac6}a:hover{color:#123069}
 .tab{transition:transform .15s}.tab:hover{transform:translateY(-2px)}.tab:focus-visible{outline:2px solid #1e5ac6!important}
 .kb{animation:kb 10s ease-out both}@keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}} .reel{scroll-snap-type:x mandatory}.reel > figure{scroll-snap-align:start}
 :focus-visible{outline:2px solid #1e5ac6;outline-offset:2px}
+.topnav::-webkit-scrollbar{display:none} @media (max-width:1340px){.topnav{gap:4px 12px!important;font-size:13px!important}} @media (max-width:900px){.topbar{flex-wrap:wrap!important}.topnav{order:3;flex-basis:100%!important;justify-content:flex-start!important}.topcta{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div style="min-height: 100vh; background: #f6f9fc">
 <header style="background: #ffffff; position: sticky; top: 0; z-index: 50; box-shadow: 0 1px 0 #d5deea">
-<div style="max-width: 1360px; margin: 0 auto; padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
-<a href="/" aria-label="กรมสรรพสามิต หน้าแรก" style="display: flex"><img src="/assets/3d5ca0943d50b51dc2208c72b47eef98.png" alt="กรมสรรพสามิต The Excise Department" style="height: 46px; width: auto"></a>
-<nav aria-label="หลัก" style="flex: 1 1 640px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 26px; font-family: 'Noto Sans Thai', sans-serif; font-size: 15px; font-weight: 700; line-height: 1.6">
-<a href="/dg" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">สารจากอธิบดี</a>
+<div class="topbar" style="max-width: 1400px; margin: 0 auto; padding: 12px 28px; display: flex; flex-wrap: nowrap; align-items: center; gap: 12px 20px">
+<a href="/" aria-label="กรมสรรพสามิต หน้าแรก" style="display: flex"><img src="/assets/3d5ca0943d50b51dc2208c72b47eef98.png" alt="กรมสรรพสามิต The Excise Department" style="height: 44px; width: auto"></a>
+<nav class="topnav" aria-label="หลัก" style="flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: safe center; align-items: center; gap: 4px 18px; font-family: 'Noto Sans Thai', sans-serif; font-size: 14px; font-weight: 700; line-height: 1.6">
+<a href="/dg" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">สารอธิบดี</a>
 <a href="/why" aria-current="page" style="color: #1e5ac6; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 #1e5ac6">ทำไมต้องเปลี่ยน</a>
 <a href="/strategy" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">5 ยุทธศาสตร์</a>
 <a href="/reform" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">5 เรื่องสำคัญ</a>
 <a href="/roadmap" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">Roadmap 5 ปี</a>
+<a href="/risk" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">ความเสี่ยง</a>
 <a href="/action" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">Balance in action</a>
+<a href="/learning" style="color: #2d3648; text-decoration: none; white-space: nowrap; padding: 6px 0; box-shadow: inset 0 -3px 0 transparent">Learning BALANCE</a>
 </nav>
-<div style="display: flex; gap: 10px; align-items: center">
-<a class="ghost" href="https://excisebalanceplanner.vercel.app/#kpis" target="_blank" rel="noopener" style="background: #eaf0f9; color: #123069; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 999px; white-space: nowrap">KPI Scoreboard ↗</a>
-<a class="btn" href="/assets/e6a7701a06c03d54c05adf4016dad873.pdf" target="_blank" rel="noopener" style="background: #1e5ac6; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 10px 16px; border-radius: 999px; white-space: nowrap">ดาวน์โหลดแผน</a>
+<div class="topcta" style="flex: 0 0 auto; display: flex; gap: 8px; align-items: center">
+<a class="ghost" href="https://excisebalanceplanner.vercel.app/#kpis" target="_blank" rel="noopener" style="background: #eaf0f9; color: #123069; text-decoration: none; font-weight: 700; font-size: 13px; padding: 9px 14px; border-radius: 999px; white-space: nowrap">KPI Scoreboard ↗</a>
+<a class="btn" href="/assets/e6a7701a06c03d54c05adf4016dad873.pdf" target="_blank" rel="noopener" style="background: #1e5ac6; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 9px 14px; border-radius: 999px; white-space: nowrap">ดาวน์โหลดแผน</a>
 </div>
 </div>
 </header>
@@ -63,55 +66,105 @@ a{color:#1e5ac6}a:hover{color:#123069}
 </div>
 </div>
 </section>
-<section style="padding: 72px 0">
-<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 28px">
-<h2 style="font-size: 36px; line-height: 1.3; color: #123069; max-width: 820px">ฐานภาษีเดิมกำลังเปลี่ยน กรมจึงเสนอแผน BALANCE</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
-<div style="background: #123069; color: #ffffff; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
+<section style="padding: 72px 0 24px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="font-size: clamp(28px, 3vw, 38px); line-height: 1.3; color: #123069; max-width: 860px">ตัวเลขที่บอกว่า ทำแบบเดิมไม่พอแล้ว</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px"><div style="background: #123069; color: #ffffff; border-radius: 16px; padding: 26px 28px; display: flex; flex-direction: column; gap: 8px">
 <p style="font-size: 15px">เป้าหมายรายได้ปี 2570</p>
-<p style="font-family: Kanit, sans-serif; font-size: 60px; font-weight: 700; color: #ffd278; line-height: 1">611,220</p>
-<p style="font-size: 16px; line-height: 1.55">ล้านบาท ต้องโตอีกราว 8%</p>
+<p style="font-family: Kanit, sans-serif; font-size: 52px; font-weight: 700; color: #ffd278; line-height: 1">611,220</p>
+<p style="font-size: 15px; line-height: 1.5">ล้านบาท ต้องโตอีกราว 8%</p>
+</div><div style="background: #ffffff; color: #2d3648; border-radius: 16px; padding: 26px 28px; display: flex; flex-direction: column; gap: 8px">
+<p style="font-size: 15px">จัดเก็บได้ปี 2569</p>
+<p style="font-family: Kanit, sans-serif; font-size: 52px; font-weight: 700; color: #123069; line-height: 1">565,754</p>
+<p style="font-size: 15px; line-height: 1.5">ล้านบาท ต่ำกว่าเป้า 2.15% แต่ยังโต 5.25%</p>
+</div><div style="background: #ffffff; color: #2d3648; border-radius: 16px; padding: 26px 28px; display: flex; flex-direction: column; gap: 8px">
+<p style="font-size: 15px">2 เดือนแรก (ต.ค.–พ.ย. 69)</p>
+<p style="font-family: Kanit, sans-serif; font-size: 52px; font-weight: 700; color: #123069; line-height: 1">+0.25%</p>
+<p style="font-size: 15px; line-height: 1.5">โตจากปีก่อน (คาดการณ์ 87,800 ล้านบาท) ห่างจาก +8% ที่ต้องการ</p>
+</div><div style="background: #ffffff; color: #2d3648; border-radius: 16px; padding: 26px 28px; display: flex; flex-direction: column; gap: 8px">
+<p style="font-size: 15px">พึ่งพาฐานเดิม</p>
+<p style="font-family: Kanit, sans-serif; font-size: 52px; font-weight: 700; color: #123069; line-height: 1">55.85%</p>
+<p style="font-size: 15px; line-height: 1.5">ของรายได้มาจากน้ำมันและรถยนต์ ซึ่งกำลังหดตัว</p>
+</div></div>
 </div>
-<div style="background: #ffffff; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
-<p style="font-size: 15px; color: #485466">จัดเก็บได้ปี 2569</p>
-<p style="font-family: Kanit, sans-serif; font-size: 60px; font-weight: 700; color: #123069; line-height: 1">565,754</p>
-<p style="font-size: 16px; line-height: 1.55">ล้านบาท ต่ำกว่าเป้า 2.15% แต่ยัง <b style="color: #1f7a3f">โต 5.25% yoy</b></p>
+</section>
+<section style="padding: 56px 0 24px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 48px; align-items: flex-end"><h2 style="flex: 1 1 520px; font-size: clamp(28px, 3vw, 38px); line-height: 1.3; color: #123069">แรงกดดันจากภายนอก 4 เรื่อง ที่กรมคุมเองไม่ได้</h2><p style="flex: 1 1 360px; font-size: 16px; line-height: 1.6">แต่ต้องเตรียมรับมือ ดูวิธีจัดการทั้งหมดได้ในหน้า <a href="/risk" style="font-weight: 700">ความเสี่ยง</a></p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px"><div style="background: #ffffff; border-radius: 16px; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-family: Kanit, sans-serif; font-size: 30px; color: #1e5ac6; line-height: 1">01</b>
+<h3 style="font-size: 21px; line-height: 1.3; color: #123069">ฐานภาษีเดิมหด การคลังตึง</h3>
+<p style="font-size: 15px; line-height: 1.6">หนี้สาธารณะคาดว่าแตะ 69.7% ของ GDP ณ สิ้นปีงบ 2570 ใกล้เพดาน 70% มาตรการที่สำเร็จด้านสุขภาพหรือสิ่งแวดล้อมก็ทำให้ฐานภาษีลดลงเอง</p>
+</div><div style="background: #ffffff; border-radius: 16px; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-family: Kanit, sans-serif; font-size: 30px; color: #1e5ac6; line-height: 1">02</b>
+<h3 style="font-size: 21px; line-height: 1.3; color: #123069">สินค้าใหม่ เร็วกว่ากฎหมาย</h3>
+<p style="font-size: 15px; line-height: 1.6">นิโคตินรูปแบบใหม่ เครื่องดื่มใหม่ และการค้าออนไลน์เกิดเร็วกว่าการปรับนิยามและพิกัด แม้ปี 2568 กรมออกอนุบัญญัติแล้ว 25 ฉบับ</p>
+</div><div style="background: #ffffff; border-radius: 16px; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-family: Kanit, sans-serif; font-size: 30px; color: #1e5ac6; line-height: 1">03</b>
+<h3 style="font-size: 21px; line-height: 1.3; color: #123069">เศรษฐกิจและภูมิรัฐศาสตร์ผันผวน</h3>
+<p style="font-size: 15px; line-height: 1.6">ความขัดแย้งในตะวันออกกลางกระทบราคาพลังงาน หนี้ครัวเรือนสูงทำให้กำลังซื้อเปราะบาง ผู้ลงทุนรถยนต์ น้ำมัน แบตเตอรี่ ต้องการนโยบายที่แน่นอน</p>
+</div><div style="background: #ffffff; border-radius: 16px; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px">
+<b style="font-family: Kanit, sans-serif; font-size: 30px; color: #1e5ac6; line-height: 1">04</b>
+<h3 style="font-size: 21px; line-height: 1.3; color: #123069">ภัยไซเบอร์ ข้อมูล และ AI</h3>
+<p style="font-size: 15px; line-height: 1.6">การชำระภาษี ใบอนุญาต และแสตมป์พึ่งพาระบบดิจิทัลมากขึ้น เหตุไซเบอร์ครั้งเดียวอาจหยุดบริการหลัก และกระทบความเชื่อมั่น</p>
+</div></div>
 </div>
-<div style="background: #ffffff; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
-<p style="font-size: 15px; color: #485466">พึ่งพาฐานเดิม</p>
-<p style="font-family: Kanit, sans-serif; font-size: 60px; font-weight: 700; color: #123069; line-height: 1">55.85%</p>
-<p style="font-size: 16px; line-height: 1.55">ของรายได้มาจากน้ำมันและรถยนต์ ซึ่งกำลังหดตัว</p>
+</section>
+<section style="padding: 56px 0 24px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 48px; align-items: flex-end"><h2 style="flex: 1 1 520px; font-size: clamp(28px, 3vw, 38px); line-height: 1.3; color: #123069">5 ความท้าทายภายใน กลายเป็น 5 ยุทธศาสตร์</h2><p style="flex: 1 1 360px; font-size: 16px; line-height: 1.6">ทุกตัวเลขมาจากการรับฟังบุคลากร ผู้ประกอบการ และพันธมิตรจริง ไม่ใช่การคาดเดา</p></div>
+<div style="background: #ffffff; border-radius: 16px; display: flex; flex-wrap: wrap; align-items: stretch; overflow: hidden">
+<div style="flex: 0 0 84px; background: #2aa755; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: Kanit, sans-serif; font-size: 34px; font-weight: 700">BA</div>
+<div style="flex: 1 1 300px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; justify-content: center"><span style="font-size: 14px; color: #485466">นโยบายภาษี</span><b style="font-size: 19px; line-height: 1.4; color: #123069">ฐานภาษีหลักหด แต่เป้ารายได้สูงขึ้น</b></div>
+<div style="flex: 1.3 1 380px; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; background: #f6f9fc"><div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px"><b style="font-family: Kanit, sans-serif; font-size: 30px; line-height: 1.1; color: #123069">55.85%</b><span style="font-size: 14px; line-height: 1.45; color: #485466">รายได้จากน้ำมันและรถยนต์</span></div><div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px"><b style="font-family: Kanit, sans-serif; font-size: 30px; line-height: 1.1; color: #123069">+8%</b><span style="font-size: 14px; line-height: 1.45; color: #485466">ที่ต้องโตในปี 2570</span></div></div>
 </div>
-<div style="background: #ffffff; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 10px">
-<p style="font-size: 15px; color: #485466">2 เดือนแรก (ต.ค.–พ.ย. 69)</p>
-<p style="font-family: Kanit, sans-serif; font-size: 60px; font-weight: 700; color: #123069; line-height: 1">87,800</p>
-<p style="font-size: 16px; line-height: 1.55">ล้านบาท (คาดการณ์) สูงกว่าปีก่อน 0.25%</p>
+<div style="background: #ffffff; border-radius: 16px; display: flex; flex-wrap: wrap; align-items: stretch; overflow: hidden">
+<div style="flex: 0 0 84px; background: #224a91; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: Kanit, sans-serif; font-size: 34px; font-weight: 700">LA</div>
+<div style="flex: 1 1 300px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; justify-content: center"><span style="font-size: 14px; color: #485466">คน</span><b style="font-size: 19px; line-height: 1.4; color: #123069">กำลังคนและทักษะไม่ทันงานที่ซับซ้อนขึ้น</b></div>
+<div style="flex: 1.3 1 380px; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; background: #f6f9fc"><div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px"><b style="font-family: Kanit, sans-serif; font-size: 30px; line-height: 1.1; color: #123069">35.7%</b><span style="font-size: 14px; line-height: 1.45; color: #485466">ของบุคลากรเป็นลูกจ้างชั่วคราว</span></div><div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px"><b style="font-family: Kanit, sans-serif; font-size: 30px; line-height: 1.1; color: #123069">63%</b><span style="font-size: 14px; line-height: 1.45; color: #485466">อยากพัฒนาทักษะ แต่ขาดโอกาส</span></div></div>
 </div>
+<div style="background: #ffffff; border-radius: 16px; display: flex; flex-wrap: wrap; align-items: stretch; overflow: hidden">
+<div style="flex: 0 0 84px; background: #839099; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: Kanit, sans-serif; font-size: 34px; font-weight: 700">N</div>
+<div style="flex: 1 1 300px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; justify-content: center"><span style="font-size: 14px; color: #485466">เทคโนโลยี</span><b style="font-size: 19px; line-height: 1.4; color: #123069">ข้อมูลและระบบงานแยกส่วน</b></div>
+<div style="flex: 1.3 1 380px; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; background: #f6f9fc"><div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px"><b style="font-family: Kanit, sans-serif; font-size: 30px; line-height: 1.1; color: #123069">74.4%</b><span style="font-size: 14px; line-height: 1.45; color: #485466">ต้องกรอกข้อมูลเดิมซ้ำ</span></div><div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px"><b style="font-family: Kanit, sans-serif; font-size: 30px; line-height: 1.1; color: #123069">75%</b><span style="font-size: 14px; line-height: 1.45; color: #485466">หาข้อมูลที่ต้องใช้ได้ยาก</span></div></div>
+</div>
+<div style="background: #ffffff; border-radius: 16px; display: flex; flex-wrap: wrap; align-items: stretch; overflow: hidden">
+<div style="flex: 0 0 84px; background: #ff7800; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: Kanit, sans-serif; font-size: 34px; font-weight: 700">C</div>
+<div style="flex: 1 1 300px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; justify-content: center"><span style="font-size: 14px; color: #485466">กฎหมาย ปราบปราม</span><b style="font-size: 19px; line-height: 1.4; color: #123069">สินค้าและธุรกิจเปลี่ยนเร็วกว่ากฎหมาย</b></div>
+<div style="flex: 1.3 1 380px; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; background: #f6f9fc"><div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px"><b style="font-family: Kanit, sans-serif; font-size: 30px; line-height: 1.1; color: #123069">25 ฉบับ</b><span style="font-size: 14px; line-height: 1.45; color: #485466">อนุบัญญัติปี 2568 ยังตามไม่ทัน</span></div><div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px"><b style="font-family: Kanit, sans-serif; font-size: 30px; line-height: 1.1; color: #123069">ทุกราย</b><span style="font-size: 14px; line-height: 1.45; color: #485466">สายกฎหมาย เคยเจอเรื่องสรุปแล้วต้องหารือใหม่</span></div></div>
+</div>
+<div style="background: #ffffff; border-radius: 16px; display: flex; flex-wrap: wrap; align-items: stretch; overflow: hidden">
+<div style="flex: 0 0 84px; background: #3db1f1; color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: Kanit, sans-serif; font-size: 34px; font-weight: 700">E</div>
+<div style="flex: 1 1 300px; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; justify-content: center"><span style="font-size: 14px; color: #485466">บริการ ธรรมาภิบาล</span><b style="font-size: 19px; line-height: 1.4; color: #123069">ผู้ประกอบการต้องการกติกาชัด บริการง่าย เวลาแน่นอน</b></div>
+<div style="flex: 1.3 1 380px; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; background: #f6f9fc"><div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px"><b style="font-family: Kanit, sans-serif; font-size: 30px; line-height: 1.1; color: #123069">8 กลุ่ม</b><span style="font-size: 14px; line-height: 1.45; color: #485466">สินค้า สะท้อนว่าแนวปฏิบัติส่วนกลางกับพื้นที่ไม่ตรงกัน</span></div><div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 2px"><b style="font-family: Kanit, sans-serif; font-size: 30px; line-height: 1.1; color: #123069">30–45 วัน</b><span style="font-size: 14px; line-height: 1.45; color: #485466">ตรวจวิเคราะห์ตัวอย่างบางกรณี</span></div></div>
+</div>
+</div>
+</section>
+<section style="padding: 56px 0 72px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #123069; color: #ffffff; border-radius: 16px; padding: 32px 36px; display: flex; flex-wrap: wrap; gap: 24px 56px; align-items: center">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 10px"><p style="font-size: 15px; font-weight: 700; color: #ffd278">เราไม่ได้เริ่มจากศูนย์</p><h2 style="font-size: 30px; line-height: 1.35">ทุนเดิมที่กรมมีอยู่แล้ว พร้อมต่อยอด</h2></div>
+<div style="flex: 2 1 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 28px"><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-family: Kanit, sans-serif; font-size: 40px; line-height: 1; color: #ffd278">~96%</b><span style="font-size: 15px; line-height: 1.5">ของรายได้ชำระผ่านระบบอิเล็กทรอนิกส์</span></div><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-family: Kanit, sans-serif; font-size: 40px; line-height: 1; color: #ffd278">99.27%</b><span style="font-size: 15px; line-height: 1.5">ความพึงพอใจผู้รับบริการ ปีงบ 2568</span></div><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-family: Kanit, sans-serif; font-size: 40px; line-height: 1; color: #ffd278">3–7 วัน</b><span style="font-size: 15px; line-height: 1.5">อนุมัติฉลากด้วย D-Label (เดิม 14–30 วัน)</span></div><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-family: Kanit, sans-serif; font-size: 40px; line-height: 1; color: #ffd278">93.53</b><span style="font-size: 15px; line-height: 1.5">คะแนนความผูกพันบุคลากร รอบ 2/2569</span></div></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
-<div style="flex: 1 1 460px; background: #ffffff; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
-<h3 style="font-size: 24px; color: #123069">ความท้าทายรอบด้าน</h3>
-<p style="font-size: 17px; line-height: 1.6">• ความขัดแย้งตะวันออกกลาง กระทบพลังงานและเศรษฐกิจโลก</p>
-<p style="font-size: 17px; line-height: 1.6">• ปรับลดภาษีน้ำมันชั่วคราว บรรเทาภาระประชาชน</p>
-<p style="font-size: 17px; line-height: 1.6">• การเปลี่ยนผ่านสู่ EV และนโยบายลดน้ำตาลเพื่อสุขภาพ</p>
-</div>
-<div style="flex: 1 1 460px; background: #eaf0f9; border-radius: 16px; padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="flex: 1 1 460px; background: #eaf0f9; border-radius: 16px; padding: 30px 32px; display: flex; flex-direction: column; gap: 12px">
 <h3 style="font-size: 24px; color: #123069">รายได้ภาษี = ราคา × ปริมาณ × อัตราภาษี</h3>
-<p style="font-size: 17px; line-height: 1.6">• <b>ราคา</b> ใช้เทคโนโลยีตรวจราคาขายปลีกแนะนำให้แม่นยำ</p>
-<p style="font-size: 17px; line-height: 1.6">• <b>ปริมาณ</b> ปราบปรามเชิงรุก ลดการรั่วไหลของภาษี</p>
-<p style="font-size: 17px; line-height: 1.6">• <b>อัตราภาษี</b> ปรับโครงสร้างเพื่อเศรษฐกิจ สุขภาพ และสิ่งแวดล้อม</p>
+<p style="font-size: 16px; line-height: 1.6">อัตราภาษีขึ้นกับนโยบายรัฐบาลและกระทรวงการคลัง แต่ <b>ราคาและปริมาณ</b> คือส่วนที่ทุกหน่วยงานทั้งส่วนกลางและภูมิภาคช่วยกันยกระดับได้ทันที</p>
+<p style="font-size: 16px; line-height: 1.6">• ตรวจราคาขายปลีกแนะนำให้ถูกต้อง และฐานข้อมูลราคาทันสมัย</p>
+<p style="font-size: 16px; line-height: 1.6">• ตรวจปริมาณสินค้าในระบบภาษีให้ครบ</p>
+<p style="font-size: 16px; line-height: 1.6">• นำสินค้านอกระบบ กลับเข้าระบบภาษีอย่างถูกต้อง</p>
+</div>
+<div style="flex: 1 1 460px; background: #ffffff; border-radius: 16px; padding: 30px 32px; display: flex; flex-direction: column; gap: 18px">
+<p style="font-family: Kanit, sans-serif; font-size: 26px; font-weight: 700; line-height: 1.35; color: #123069">ผู้ประกอบการไม่ได้ขอลดภาษี แต่ขอกติกาที่ชัด บริการง่าย และเวลาที่แน่นอน</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; font-size: 15px">
+<div><b style="font-family: Kanit, sans-serif; font-size: 26px; color: #1e5ac6">3 ระดับ</b><p>ผู้บริหาร</p></div>
+<div><b style="font-family: Kanit, sans-serif; font-size: 26px; color: #1e5ac6">102 คน</b><p>บุคลากร · 1,238 คำตอบ</p></div>
+<div><b style="font-family: Kanit, sans-serif; font-size: 26px; color: #1e5ac6">57 ราย</b><p>ผู้ประกอบการ · 8 กลุ่มสินค้า</p></div>
+<div><b style="font-family: Kanit, sans-serif; font-size: 26px; color: #1e5ac6">10 หน่วยงาน</b><p>พันธมิตร</p></div>
 </div>
 </div>
-<div style="background: #ffffff; border-radius: 16px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center">
-<p style="flex: 1 1 420px; font-family: Kanit, sans-serif; font-size: 30px; font-weight: 700; line-height: 1.35; color: #123069">ผู้ประกอบการไม่ได้ขอลดภาษี แต่ขอกติกาที่ชัด บริการง่าย</p>
-<div style="flex: 1 1 420px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; font-size: 15px">
-<div><b style="font-family: Kanit, sans-serif; font-size: 28px; color: #1e5ac6">3 ระดับ</b><p>ผู้บริหาร</p></div>
-<div><b style="font-family: Kanit, sans-serif; font-size: 28px; color: #1e5ac6">102 คน</b><p>บุคลากร · 1,238 คำตอบ</p></div>
-<div><b style="font-family: Kanit, sans-serif; font-size: 28px; color: #1e5ac6">57 ราย</b><p>ผู้ประกอบการ · 8 กลุ่มสินค้า</p></div>
-<div><b style="font-family: Kanit, sans-serif; font-size: 28px; color: #1e5ac6">10 หน่วยงาน</b><p>พันธมิตร</p></div>
 </div>
-</div>
-<p style="font-size: 13px; color: #485466">ที่มา: แผนยุทธศาสตร์ BALANCE · รายงานงวดที่ 2 มูลนิธิสถาบันวิจัยนโยบายเศรษฐกิจการคลัง (สวค.) · สไลด์ Demo Day 3 ธ.ค. 2569</p>
+<p style="font-size: 13px; color: #485466">ที่มา: แผนยุทธศาสตร์ BALANCE · รายงานงวดที่ 2 และ 3 มูลนิธิสถาบันวิจัยนโยบายเศรษฐกิจการคลัง (สวค.) · Excise Strategy Demo Day 3 ธ.ค. 2569</p>
 </div>
 </section>
 <section style="padding: 0 0 80px">
