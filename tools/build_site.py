@@ -82,6 +82,21 @@ def page(name):
     script = ''
     if dynamic:
         script = f'<script src="/dc-lite.js"></script>\n<script>\n{logic.strip()}\ndcMount(Component);\n</script>'
+    if 'data-yt=' in body:
+        script += """
+<script>
+document.querySelectorAll('a[data-yt]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
+    f.title = 'วิดีโอ BALANCE'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+    f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+    a.replaceWith(f);
+  });
+});
+document.querySelectorAll('a[data-ytlink]').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
+</script>"""
     html = f'''<!doctype html>
 <html lang="th">
 <head>
