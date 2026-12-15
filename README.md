@@ -27,3 +27,8 @@ Import repo นี้ใน Vercel → Framework Preset เลือก **Other*
 ต้นฉบับมาจากแคนวาสออกแบบ (`source/*.dc.html`) แปลงเป็นหน้าเว็บด้วย
 `python3 -I tools/build_site.py source .` (ต้องมีรูปครบใน `assets/` ก่อน)
 หรือแก้ไฟล์ `.html` ตรง ๆ ก็ได้
+
+## ข่าว Balance in action (อัปเดตอัตโนมัติ)
+หน้า `action.html` ดึงข่าวล่าสุดจาก Excise Weekly Insight ผ่าน `/feed/` (ตั้งใน `vercel.json` ให้ชี้ไปที่ excisebalanceplanner.vercel.app)
+งานตั้งเวลา "Excise Weekly Insight Update" อัปเดตข่าวทุกวันจันทร์ หน้านี้จึงเห็นข่าวใหม่เองโดยไม่ต้องแก้ไฟล์
+ถ้าดึงข่าวไม่ได้ หน้าจะแสดงข่าวชุดเดิมที่อยู่ใน HTML แทน (ไฟล์ `news-feed.js`)
