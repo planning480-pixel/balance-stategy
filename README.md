@@ -32,3 +32,11 @@ Import repo นี้ใน Vercel → Framework Preset เลือก **Other*
 หน้า `action.html` ดึงข่าวล่าสุดจาก Excise Weekly Insight ผ่าน `/feed/` (ตั้งใน `vercel.json` ให้ชี้ไปที่ excisebalanceplanner.vercel.app)
 งานตั้งเวลา "Excise Weekly Insight Update" อัปเดตข่าวทุกวันจันทร์ หน้านี้จึงเห็นข่าวใหม่เองโดยไม่ต้องแก้ไฟล์
 ถ้าดึงข่าวไม่ได้ หน้าจะแสดงข่าวชุดเดิมที่อยู่ใน HTML แทน (ไฟล์ `news-feed.js`)
+
+## รีวิวผู้ใช้ (คะแนน 1–5 + ความเห็นสั้น)
+- ทุกหน้ามีปุ่มลอย "★ ให้คะแนนเว็บ" มุมขวาล่าง และหน้าแรกมีส่วน "Review ผู้ใช้จริง" (ไฟล์ `feedback.js`)
+- เก็บใน Firebase โปรเจกต์ `excise-strategy-watch` คอลเลกชัน `site_reviews` (1 คน 1 รีวิว แก้ได้ ไม่เก็บชื่อ)
+- ติดตั้งครั้งแรก: Firebase Console > Firestore > Rules วางเนื้อหา `firebase/firestore.rules` ทั้งไฟล์ แล้วกด Publish
+  (ไฟล์นี้รวมกฎเดิมของ Strategy Watch ไว้แล้ว)
+- เลือกรีวิวขึ้นหน้าแรก: Firestore > `site_reviews` > เลือกเอกสาร > ตั้ง `featured` = `true`
+- ซ่อนรีวิว: ตั้ง `hidden` = `true`

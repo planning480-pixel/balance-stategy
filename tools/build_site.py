@@ -99,6 +99,7 @@ document.querySelectorAll('a[data-yt]').forEach(function (a) {
 });
 document.querySelectorAll('a[data-ytlink]').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
 </script>"""
+    script += '\n<script type="module" src="/feedback.js"></script>'
     html = f'''<!doctype html>
 <html lang="th">
 <head>

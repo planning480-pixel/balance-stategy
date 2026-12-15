@@ -1,0 +1,102 @@
+rules_version = '2';
+// กฎความปลอดภัย Excise Strategy Watch
+// - ทุกคน (ล็อกอินแบบไม่ระบุตัวตนอัตโนมัติ) อ่านผลรวมและความเห็นได้
+// - แต่ละคนเขียน/แก้ได้เฉพาะคะแนนของตัวเอง ซ่อนหรือปักหมุดเองไม่ได้
+// - เนื้อหาแผนและการตั้งค่า แก้ได้เฉพาะผู้ดูแลที่มีอีเมลอยู่ในรายชื่อ admins
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && request.auth.token.email != null
+        && exists(/databases/$(db)/documents/admins/$(request.auth.token.email));
+    }
+    function validVote(id) {
+      let d = request.resource.data;
+      return d.uid == request.auth.uid
+        && d.strategyId is string && d.strategyId.size() <= 10
+        && id == request.auth.uid + '_' + d.strategyId
+        && d.stars is int && d.stars >= 1 && d.stars <= 5
+        && d.priority in ['now', 'plan', 'adjust']
+        && d.initiative is int && d.initiative >= 0 && d.initiative < 20
+        && d.comment is string && d.comment.size() <= 1000
+        && d.hasComment == (d.comment.size() > 0)
+        && d.unitId is string && d.unitId.size() <= 20
+        && d.updatedAt is int;
+    }
+
+    // เนื้อหาแผน / การตั้งค่า / รายชื่อหน่วยงาน
+    match /config/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // รายชื่อผู้ดูแล (เพิ่มเองใน Firebase Console เท่านั้น)
+    match /admins/{email} {
+      allow read: if signedIn() && request.auth.token.email == email;
+      allow write: if false;
+    }
+
+    // ผู้ร่วม: 1 คน = 1 เอกสาร เก็บแค่หน่วยงาน
+    match /participants/{uid} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['unitId', 'updatedAt'])
+        && request.resource.data.unitId is string
+        && request.resource.data.unitId.size() <= 20;
+    }
+
+    // คะแนนและข้อเสนอแนะ
+    match /votes/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validVote(id)
+        && request.resource.data.hidden == false
+        && request.resource.data.featured == false;
+      allow update: if (signedIn() && resource.data.uid == request.auth.uid && validVote(id)
+          && request.resource.data.hidden == resource.data.hidden
+          && request.resource.data.featured == resource.data.featured
+          && request.resource.data.createdAt == resource.data.createdAt)
+        || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hidden', 'featured']));
+      allow delete: if false;
+    }
+
+    // ความเห็นต่อวิสัยทัศน์ (1 คน 1 ความเห็นต่อหัวข้อ แก้ได้)
+    match /feedback/{id} {
+      allow read: if signedIn();
+      allow create, update: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.topic
+        && request.resource.data.topic in ['vision']
+        && request.resource.data.stars is int && request.resource.data.stars >= 1 && request.resource.data.stars <= 5
+        && request.resource.data.comment is string && request.resource.data.comment.size() <= 1000
+        && request.resource.data.hasComment == (request.resource.data.comment.size() > 0)
+        && request.resource.data.unitId is string && request.resource.data.unitId.size() <= 20
+        && request.resource.data.hidden == (resource == null ? false : resource.data.hidden);
+      allow delete: if false;
+    }
+
+    // ===== BALANCE microsite: คะแนนและความเห็นต่อเว็บ (1 คนต่อ 1 เอกสาร แก้ได้) =====
+    function validReview(uid) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['uid', 'stars', 'comment', 'role', 'page', 'createdAt', 'updatedAt', 'featured', 'hidden'])
+        && d.uid == request.auth.uid && uid == request.auth.uid
+        && d.stars is int && d.stars >= 1 && d.stars <= 5
+        && d.comment is string && d.comment.size() <= 300
+        && d.role in ['staff', 'business', 'public', 'other']
+        && d.page is string && d.page.size() <= 40
+        && d.createdAt is int && d.updatedAt is int
+        && d.featured is bool && d.hidden is bool;
+    }
+    match /site_reviews/{uid} {
+      allow read: if signedIn();
+      allow create: if signedIn() && validReview(uid)
+        && request.resource.data.featured == false && request.resource.data.hidden == false;
+      allow update: if (signedIn() && validReview(uid)
+          && request.resource.data.featured == resource.data.featured
+          && request.resource.data.hidden == resource.data.hidden
+          && request.resource.data.createdAt == resource.data.createdAt)
+        || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['featured', 'hidden']));
+      allow delete: if false;
+    }
+  }
+}
