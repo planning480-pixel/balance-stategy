@@ -114,6 +114,7 @@ document.querySelectorAll('a[data-ytlink]').forEach(function (a) { a.target = '_
 <meta property="og:image" content="/assets/c1c3f328d3c27015337016d8a901009a.jpg">
 <link rel="icon" href="/assets/3d5ca0943d50b51dc2208c72b47eef98.png">
 {helmet.strip()}
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 {body.strip()}
