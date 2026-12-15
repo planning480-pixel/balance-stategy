@@ -84,6 +84,8 @@ def page(name):
         script = f'<script src="/dc-lite.js"></script>\n<script>\n{logic.strip()}\ndcMount(Component);\n</script>'
     if 'id="news-grid"' in body:
         script += '\n<script src="/news-feed.js" defer></script>'
+    if 'data-pod' in body:
+        script += '\n<script src="/player.js" defer></script>'
     if 'data-yt=' in body:
         script += """
 <script>
