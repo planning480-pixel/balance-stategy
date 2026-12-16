@@ -40,3 +40,8 @@ Import repo นี้ใน Vercel → Framework Preset เลือก **Other*
   (ไฟล์นี้รวมกฎเดิมของ Strategy Watch ไว้แล้ว)
 - เลือกรีวิวขึ้นหน้าแรก: Firestore > `site_reviews` > เลือกเอกสาร > ตั้ง `featured` = `true`
 - ซ่อนรีวิว: ตั้ง `hidden` = `true`
+
+## ตัวนับผู้เข้าชม (แสดงท้ายทุกหน้า)
+- อยู่ใน `feedback.js` เก็บใน Firebase: `site_stats/visits` (ยอดรวม) และ `site_stats_daily/<วันที่>` (ยอดรายวัน)
+- นับ 1 ครั้งต่อเครื่องต่อวัน (เวลาไทย) เริ่มนับ 16 ธ.ค. 2569
+- ต้องวางกฎใน `firebase/firestore.rules` ลง Firebase Console ก่อน ตัวนับจึงจะทำงาน (ถ้ายังไม่วาง ป้ายจะซ่อนตัวเอง)

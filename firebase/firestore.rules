@@ -98,5 +98,23 @@ service cloud.firestore {
         || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['featured', 'hidden']));
       allow delete: if false;
     }
+
+    // ตัวนับผู้เข้าชมเว็บ BALANCE: ทุกคนอ่านได้ เพิ่มได้ทีละ 1 เท่านั้น ลบหรือแก้ตัวเลขเองไม่ได้
+    match /site_stats/{id} {
+      allow read: if true;
+      allow create: if signedIn() && id == 'visits'
+        && request.resource.data.keys().hasOnly(['total']) && request.resource.data.total == 1;
+      allow update: if signedIn() && id == 'visits'
+        && request.resource.data.keys().hasOnly(['total']) && request.resource.data.total == resource.data.total + 1;
+      allow delete: if false;
+    }
+    match /site_stats_daily/{day} {
+      allow read: if true;
+      allow create: if signedIn() && day.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.keys().hasOnly(['count']) && request.resource.data.count == 1;
+      allow update: if signedIn()
+        && request.resource.data.keys().hasOnly(['count']) && request.resource.data.count == resource.data.count + 1;
+      allow delete: if false;
+    }
   }
 }

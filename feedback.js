@@ -3,7 +3,7 @@
    and the reviews an admin marked featured = true in the Firebase Console. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-import { getFirestore, doc, getDoc, setDoc, collection, query, where, limit, getDocs, getAggregateFromServer, average, count }
+import { getFirestore, doc, getDoc, setDoc, collection, query, where, limit, getDocs, getAggregateFromServer, average, count, increment, writeBatch }
   from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
 const CONFIG = {
@@ -158,3 +158,36 @@ async function loadHome() {
   } catch (e) { /* keep the static text */ }
 }
 loadHome();
+
+/* ---------- public visitor counter (footer of every page) ----------
+   Each browser is counted once per day (Bangkok time). Totals live in site_stats/visits,
+   daily counts in site_stats_daily/<yyyy-mm-dd>. */
+const START = 'เริ่มนับ 16 ธ.ค. 2569';
+async function visits() {
+  const foot = document.querySelector('footer > div'); if (!foot) return;
+  foot.parentElement.style.paddingBottom = '72px'; /* keep the rating button off the footer links */
+  const badge = el('p', 'display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: #123069; background: #eaf0f9; padding: 8px 14px; border-radius: 999px');
+  badge.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e5ac6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const txt = el('span', '', 'กำลังนับผู้เข้าชม…'); badge.append(txt);
+  const home = foot.querySelector('a'); foot.insertBefore(badge, home || null);
+  const day = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  const KEY = 'balance-visit-day';
+  let seen = false; try { seen = localStorage.getItem(KEY) === day; } catch (e) {}
+  try {
+    await connect();
+    const tRef = doc(db, 'site_stats', 'visits'), dRef = doc(db, 'site_stats_daily', day);
+    if (!seen) {
+      const b = writeBatch(db);
+      b.set(tRef, { total: increment(1) }, { merge: true });
+      b.set(dRef, { count: increment(1) }, { merge: true });
+      await b.commit();
+      try { localStorage.setItem(KEY, day); } catch (e) {}
+    }
+    const [t, d] = await Promise.all([getDoc(tRef), getDoc(dRef)]);
+    const n = (x, f) => (x.exists() ? x.data()[f] || 0 : 0).toLocaleString('th-TH');
+    txt.innerHTML = '';
+    txt.append('ผู้เข้าชมวันนี้ ', el('b', 'font-size: 16px', n(d, 'count')), ' คน · รวม ', el('b', 'font-size: 16px', n(t, 'total')), ' ครั้ง');
+    badge.title = START + ' · นับ 1 ครั้งต่อเครื่องต่อวัน';
+  } catch (e) { badge.remove(); }
+}
+visits();
