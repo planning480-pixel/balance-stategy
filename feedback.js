@@ -142,7 +142,7 @@ async function loadHome() {
     if (n) {
       document.getElementById('rv-avg').textContent = avg.toFixed(1);
       document.getElementById('rv-stars').textContent = stars(Math.round(avg));
-      document.getElementById('rv-count').textContent = 'จาก ' + n.toLocaleString('th-TH') + ' คะแนน';
+      document.getElementById('rv-count').textContent = 'คะแนนเฉลี่ยจากผู้ให้คะแนน ' + n.toLocaleString('th-TH') + ' คน';
     }
     const snap = await getDocs(query(col, where('stars', '>=', 4), limit(60)));
     const items = snap.docs.map((d) => d.data())
