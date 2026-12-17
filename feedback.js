@@ -1,6 +1,7 @@
 /* Site feedback: 1–5 stars + short comment, stored in Firebase (project excise-strategy-watch,
    collection site_reviews, one review per anonymous visitor). The home page shows the average
-   and the reviews an admin marked featured = true in the Firebase Console. */
+   and, automatically, comments rated 4–5 stars (at least 10 characters). An admin can hide one by
+   setting hidden = true, or pin one to the front with featured = true, in the Firebase Console. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, doc, getDoc, setDoc, collection, query, where, limit, getDocs, getAggregateFromServer, average, count, increment, writeBatch }
@@ -79,7 +80,7 @@ function form(existing) {
   const cnt = el('span', 'font-size: 13px; color: #485466; align-self: flex-end', '');
   const upd = () => { cnt.textContent = ta.value.length + '/' + MAX; }; ta.addEventListener('input', upd); upd();
   const msg = el('p', 'font-size: 14px; color: #b42323; margin: 0; min-height: 1em', '');
-  const note = el('p', 'font-size: 13px; line-height: 1.5; color: #485466; margin: 0', 'ไม่เก็บชื่อหรืออีเมล · ความเห็นบางส่วนอาจถูกคัดเลือกไปแสดงในส่วน “Review ผู้ใช้จริง” บนหน้าแรก');
+  const note = el('p', 'font-size: 13px; line-height: 1.5; color: #485466; margin: 0', 'ไม่เก็บชื่อหรืออีเมล · ความเห็นที่ให้ 4–5 ดาวจะแสดงในส่วน “Review ผู้ใช้จริง” บนหน้าแรก');
   const act = el('div', 'display: flex; justify-content: flex-end; gap: 10px');
   const cancel = el('button', 'border: 0; cursor: pointer; background: #eaf0f9; color: #123069; font: 700 16px Arimo, "Noto Sans Thai", sans-serif; padding: 12px 22px; border-radius: 999px', 'ปิด');
   cancel.type = 'button'; cancel.addEventListener('click', () => dlg.close());
@@ -143,8 +144,10 @@ async function loadHome() {
       document.getElementById('rv-stars').textContent = stars(Math.round(avg));
       document.getElementById('rv-count').textContent = 'จาก ' + n.toLocaleString('th-TH') + ' คะแนน';
     }
-    const snap = await getDocs(query(col, where('featured', '==', true), limit(24)));
-    const items = snap.docs.map((d) => d.data()).filter((r) => !r.hidden && r.comment).sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 12);
+    const snap = await getDocs(query(col, where('stars', '>=', 4), limit(60)));
+    const items = snap.docs.map((d) => d.data())
+      .filter((r) => !r.hidden && r.comment && r.comment.trim().length >= 10)
+      .sort((a, b) => (b.featured === true) - (a.featured === true) || b.updatedAt - a.updatedAt).slice(0, 12);
     if (!items.length) return;
     list.replaceChildren(...items.map((r) => {
       const c = el('figure', 'flex: 0 0 clamp(260px, 30%, 360px); scroll-snap-align: start; margin: 0; background: #fff; border-radius: 16px; padding: 22px 24px; display: flex; flex-direction: column; gap: 12px');
