@@ -21,6 +21,7 @@
       items: arts.map(function (a) {
         return { cat: a.categoryLabel, date: a.date, title: a.title, summary: a.summary, bullets: a.bullets || [],
                  sources: (a.sources || []).filter(function (s) { return https(s.url); }),
+                 top: a.posterTopLine || '', bottom: a.posterBottomLine || '', badge: a.posterBadgeText || '',
                  img: '/feed/insight/' + String(a.image || 'img/other.jpg').replace(/^\/+/, '') };
       })
     };
@@ -53,30 +54,52 @@
   dlg.setAttribute('aria-labelledby', 'news-dlg-title');
   document.body.appendChild(dlg);
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  // Same layout as the article window on Excise Weekly Insight.
+  var OR = '#F26522', OR_D = '#D94E0F', HF = 'Kanit, "Noto Sans Thai", sans-serif';
   function openStory(n) {
     dlg.replaceChildren();
-    var img = el('img', 'width: 100%; aspect-ratio: 16 / 7; object-fit: cover; display: block'); img.src = n.img; img.alt = '';
-    var box = el('div', 'padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 14px');
-    var meta = el('div', 'display: flex; flex-wrap: wrap; gap: 8px; align-items: center');
-    meta.append(el('span', 'background: #123069; color: #fff; font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 999px', n.cat), el('span', 'font-size: 14px; color: #485466', n.date));
-    var h = el('h3', 'font-family: Kanit, sans-serif; font-size: 26px; line-height: 1.35; color: #123069; margin: 0', n.title); h.id = 'news-dlg-title';
+    var ban = el('div', 'position: relative; height: clamp(200px, 32vw, 256px); background: #0f172a; overflow: hidden');
+    var img = el('img', 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .9'); img.src = n.img; img.alt = n.title;
+    var shade = el('div', 'position: absolute; inset: 0; background: linear-gradient(to top, rgba(2,6,23,.9), rgba(2,6,23,.3) 55%, transparent)');
+    ban.append(img, shade);
+    var topbar = el('div', 'position: absolute; top: 12px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center');
+    var logo = el('span', 'background: rgba(2,6,23,.65); border-radius: 6px; padding: 4px 10px; font: 800 11px/1.05 ' + HF + '; color: #fff');
+    logo.append('EXCISE', el('br'), el('span', 'color: ' + OR, 'WATCH'));
+    topbar.append(logo);
+    if (n.badge) topbar.append(el('span', 'background: ' + OR + '; color: #fff; font: 700 12px ' + HF + '; padding: 4px 11px; border-radius: 999px', n.badge));
+    ban.append(topbar);
+    if (n.top || n.bottom) {
+      var cap = el('div', 'position: absolute; left: 24px; right: 24px; bottom: 16px; text-shadow: 0 2px 12px rgba(7,18,30,.85), 0 1px 2px rgba(0,0,0,.95)');
+      if (n.top) cap.append(el('div', 'font: 800 clamp(20px, 2.6vw, 25px)/1.3 ' + HF + '; color: #FF8533', n.top));
+      if (n.bottom) cap.append(el('div', 'font: 700 clamp(17px, 2.2vw, 21px)/1.35 ' + HF + '; color: #fff', n.bottom));
+      ban.append(cap);
+    }
+    var box = el('div', 'padding: 26px 28px 28px; display: flex; flex-direction: column; gap: 16px; font-family: Sarabun, Arimo, "Noto Sans Thai", sans-serif; color: #1e293b');
+    var meta = el('div', 'display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px');
+    meta.append(el('span', 'background: #ffedd5; color: ' + OR_D + '; font: 600 13px ' + HF + '; padding: 5px 13px; border-radius: 999px', n.cat),
+                el('span', 'font-size: 14px; color: #64748b', 'วันที่รายงานข่าว: ' + n.date));
+    var h = el('h3', 'font: 700 clamp(22px, 2.6vw, 27px)/1.4 ' + HF + '; color: #0f172a; margin: 0', n.title); h.id = 'news-dlg-title';
     box.append(meta, h);
-    if (n.summary) box.append(el('p', 'font-size: 17px; line-height: 1.7; margin: 0', n.summary));
+    if (n.summary) box.append(el('p', 'font-size: 17px; line-height: 1.7; color: #334155; margin: 0', n.summary));
     if (n.bullets.length) {
-      var ul = el('ul', 'margin: 0; padding: 16px 20px 16px 36px; background: #f6f9fc; border-radius: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.6');
+      var kb = el('div', 'background: #f8fafc; border-radius: 12px; padding: 16px 18px; box-shadow: inset 0 0 0 1px #e2e8f0');
+      kb.append(el('h4', 'font: 700 13px ' + HF + '; letter-spacing: .04em; color: #64748b; margin: 0 0 8px', 'สาระสำคัญและตัวเลขสำคัญ (KEY INSIGHTS)'));
+      var ul = el('ul', 'margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.6; color: #334155');
       n.bullets.forEach(function (b) { ul.append(el('li', '', b)); });
-      box.append(el('b', 'color: #1e5ac6; font-size: 15px', 'ประเด็นสำคัญ'), ul);
+      kb.append(ul); box.append(kb);
     }
+    var foot = el('div', 'padding-top: 14px; border-top: 1px solid #f1f5f9; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px');
+    var srcw = el('div', '');
     if (n.sources.length) {
-      var src = el('div', 'display: flex; flex-wrap: wrap; gap: 8px; align-items: center');
-      src.append(el('span', 'font-size: 14px; color: #485466', 'แหล่งอ้างอิง (Reference):'));
-      n.sources.forEach(function (s) { var a = el('a', 'font-weight: 700; font-size: 15px; color: #1e5ac6', (s.name || 'อ่านต้นฉบับ') + ' ↗'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); });
-      box.append(src);
+      srcw.append(el('span', 'display: block; font-size: 13px; font-weight: 600; color: #64748b; margin-bottom: 6px', 'แหล่งอ้างอิงที่น่าเชื่อถือ (คลิกเพื่ออ่านข่าวต้นฉบับ):'));
+      var row = el('div', 'display: flex; flex-wrap: wrap; gap: 8px');
+      n.sources.forEach(function (s) { var a = el('a', 'background: ' + OR + '; color: #fff; text-decoration: none; font: 500 14px ' + HF + '; padding: 7px 13px; border-radius: 8px', (s.name || 'ต้นฉบับ') + ' ↗'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; row.append(a); });
+      srcw.append(row);
     }
-    var close = el('button', 'align-self: flex-end; cursor: pointer; border: 0; background: #123069; color: #fff; font: 700 16px Arimo, "Noto Sans Thai", sans-serif; padding: 12px 24px; border-radius: 999px', 'ปิด');
+    var close = el('button', 'margin-left: auto; cursor: pointer; border: 0; background: #0f172a; color: #fff; font: 500 15px ' + HF + '; padding: 11px 22px; border-radius: 12px', 'ปิดหน้าต่าง');
     close.addEventListener('click', function () { dlg.close(); });
-    box.append(close);
-    dlg.append(img, box);
+    foot.append(srcw, close); box.append(foot);
+    dlg.append(ban, box);
     dlg.showModal();
   }
 
