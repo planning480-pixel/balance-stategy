@@ -32,6 +32,29 @@
     }) };
   }
 
+
+  // ---------- photos: match each story to the department's own pictures, rotating within a topic ----------
+  var A = function (id) { return '/assets/' + id + '.jpg'; };
+  var TOPICS = [
+    { re: /ปราบปราม|จับกุม|ดำเนินคดี|คดี|ลักลอบ|เถื่อน|ตรวจค้น|ยึด/, imgs: ['d0c8adcfc11d207405b34f23b790a92f', '5241e3063fd527c40c2fe6bb0628f001', 'b7e61ad2efb0f424290b0e9c2493297f'] },
+    { re: /แบตเตอรี่|BESS|กักเก็บพลังงาน/i, imgs: ['8771fc41c0739a0ead875f18eaccc54e'] },
+    { re: /รถ|ยานยนต์|EV|มอเตอร์ไซค์|จักรยานยนต์/i, imgs: ['06ccfcc75c9b2a12b1477a9148488bf5', 'be8bea81de29055ffaadde3c4878c64f', 'c7f941be9f375cd3b9e76ff0a75c3398', '5e3d331fe21f6ce2fc4b286127cdcedb'] },
+    { re: /น้ำมัน|ดีเซล|เบนซิน|แก๊สโซฮอล์|เอทานอล|พลังงาน|ชีวภาพ/, imgs: ['7260d1b2143ef634e92b6780e1f12458', 'e6661ecefc07d530c05dad1ce1d9ca44', 'bb96c90d2b11132d6e8d1fd1a0cf4f38'] },
+    { re: /ยาสูบ|บุหรี่|แสตมป์|สุรา|เบียร์|ไวน์|เครื่องดื่ม|น้ำตาล|โซเดียม|ความเค็ม|สุขภาพ/, imgs: ['428669bad916d45774d874171a99344b', '4dc0f49f50f9de9205d407c4ad26a2e6'] },
+    { re: /./, imgs: ['145e06fe0ba6c454b0923bbf056c2304', 'cc019fa3f08bde78bf112d0525c9bc7c', '84b7f3103014ce4be56399e09d6f8d39', '1c59f962e596813623353bfdf5116c08', '96425f4d3757e874a6870f03ca9744ed', '73b1f517e0939f24e72126f44c7ed90f', '2757d2c6ff87b9fa04d07b0d76a01052', 'c1c3f328d3c27015337016d8a901009a', 'e01f1611673ad5a03f24ceb6a54e8f63'] }
+  ];
+  function withPhotos(feed) {
+    var turn = {}, last = '';
+    feed.items.forEach(function (n) {
+      var text = (n.cat || '') + ' ' + (n.title || '');
+      var t = TOPICS.filter(function (x) { return x.re.test(text); })[0], k = TOPICS.indexOf(t);
+      var i = turn[k] || 0, src = A(t.imgs[i % t.imgs.length]);
+      if (src === last && t.imgs.length > 1) { i++; src = A(t.imgs[i % t.imgs.length]); }
+      turn[k] = i + 1; last = src; n.img = src;
+    });
+    return feed;
+  }
+
   // ---------- reader dialog ----------
   var dlg = el('dialog', 'border: 0; padding: 0; border-radius: 20px; width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); color: #2d3648');
   dlg.setAttribute('aria-labelledby', 'news-dlg-title');
@@ -66,6 +89,7 @@
 
   // ---------- carousel ----------
   function render(feed) {
+    feed = withPhotos(feed);
     if (!feed.items.length) return;
     if (sub && feed.week) sub.textContent = 'ข่าวสัปดาห์นี้ · สัปดาห์ที่ ' + feed.week + ' (' + feed.range + ') อัปเดตอัตโนมัติทุกวันจันทร์ จาก Excise Weekly Insight กดการ์ดเพื่ออ่านสรุป';
     var wrap = el('div', 'display: flex; flex-direction: column; gap: 14px');
