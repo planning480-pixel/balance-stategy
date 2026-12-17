@@ -19,9 +19,22 @@
           "value": "public, max-age=0, s-maxage=600, stale-while-revalidate=3600"
         }
       ]
+    },
+    {
+      "source": "/insight-feed",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=600, stale-while-revalidate=3600"
+        }
+      ]
     }
   ],
   "rewrites": [
+    {
+      "source": "/insight-feed",
+      "destination": "https://excisebalanceplanner.vercel.app/insight/index.html"
+    },
     {
       "source": "/feed/:path*",
       "destination": "https://excisebalanceplanner.vercel.app/:path*"

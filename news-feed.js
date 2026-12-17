@@ -4,7 +4,7 @@
 (function () {
   var grid = document.getElementById('news-grid'), sub = document.getElementById('news-sub');
   if (!grid || !window.fetch) return;
-  var FEED = '/feed/insight/index.html', FULL = 'https://excisebalanceplanner.vercel.app/insight';
+  var FEEDS = ['/insight-feed', '/feed/insight/index.html'], FULL = 'https://excisebalanceplanner.vercel.app/insight';
   var ICON_IMG = { fuel: 'oil', smoke: 'tobacco', liquor: 'liquor', car: 'auto', beer: 'beer', cup: 'drinks', box: 'other', shield: 'other' };
 
   function el(tag, css, text) { var e = document.createElement(tag); if (css) e.style.cssText = css; if (text != null) e.textContent = text; return e; }
@@ -36,12 +36,15 @@
 
   // ---------- newest first: read Thai dates such as "12 – 13 ธันวาคม 2569" (uses the last day) ----------
   var TH_M = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+  var TH_S = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
   function dayKey(d) {
-    d = String(d || ''); var y = /(25\d\d)/.exec(d), m = -1;
-    TH_M.forEach(function (x, i) { if (d.indexOf(x) >= 0) m = i; });
-    var days = d.replace(/25\d\d/, '').match(/\d{1,2}/g);
-    if (!y || m < 0 || !days) return 0;
-    return (+y[1]) * 10000 + (m + 1) * 100 + (+days[days.length - 1]);
+    d = String(d || ''); var m = -1;
+    TH_M.forEach(function (x, i) { if (d.indexOf(x) >= 0 || d.indexOf(TH_S[i]) >= 0) m = i; });
+    var nums = d.match(/\d+/g) || [], y = 0, days = [];
+    nums.forEach(function (x) { if (x.length === 4) y = +x; else days.push(+x); });
+    if (!y && days.length > 1) y = 2500 + days.pop();          // "8 ธ.ค. 69"
+    if (!y || m < 0 || !days.length) return 0;
+    return y * 10000 + (m + 1) * 100 + days[days.length - 1];
   }
   function newestFirst(feed) {
     feed.items = feed.items.map(function (n, i) { return { n: n, i: i, k: dayKey(n.date) }; })
@@ -154,9 +157,13 @@
     grid.replaceChildren(wrap);
   }
 
-  fetch(FEED, { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(fromInsight)
+  function getInsight(i) {
+    return fetch(FEEDS[i], { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(fromInsight)
+      .catch(function (e) { if (i + 1 < FEEDS.length) return getInsight(i + 1); throw e; });
+  }
+  getInsight(0)
     .catch(function () {
       return fetch('/feed/news.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(fromNewsJson);
     })
