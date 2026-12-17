@@ -33,37 +33,18 @@
   }
 
 
-  // ---------- photos: news-only pictures (used nowhere else on the site), picked at random to fit
-  // each headline, never the same picture twice on the page ----------
-  var N = function (n) { return '/assets/news/' + n + '.jpg'; };
-  var TOPICS = [
-    { re: /ปราบปราม|จับกุม|ดำเนินคดี|คดี|ลักลอบ|เถื่อน|ตรวจค้น|ของกลาง|ยึด/, imgs: ['seized-warehouse'] },
-    { re: /แสตมป์|E-?stamp|QR/i, imgs: ['stamp-scan'] },
-    { re: /ยาสูบ|บุหรี่/, imgs: ['tobacco', 'stamp-scan'] },
-    { re: /เบียร์/, imgs: ['beer-line'] },
-    { re: /สุรา|ไวน์|แอลกอฮอล์/, imgs: ['liquor', 'beer-line'] },
-    { re: /เครื่องดื่ม|น้ำตาล|โซเดียม|ความเค็ม|ภาษีความหวาน/, imgs: ['drinks'] },
-    { re: /แบตเตอรี่|BESS|กักเก็บพลังงาน/i, imgs: ['ev-battery'] },
-    { re: /มอเตอร์ไซค์|จักรยานยนต์/, imgs: ['e-motorcycle'] },
-    { re: /รถ|ยานยนต์|\bEV\b/i, imgs: ['ev-car', 'ev-battery'] }
-  ];
-  var GENERAL = ['boardroom'];
-  var ALL = TOPICS.reduce(function (a, t) { return a.concat(t.imgs); }, GENERAL.slice()).filter(function (x, i, a) { return a.indexOf(x) === i; });
-  function cands(text) {   // topics in the order their words appear in the text, so the headline's subject wins
-    return TOPICS.map(function (t) { var m = t.re.exec(text); return m ? { at: m.index, imgs: t.imgs } : null; })
-      .filter(Boolean).sort(function (a, b) { return a.at - b.at; }).map(function (x) { return x.imgs; });
+  // ---------- newest first: read Thai dates such as "12 – 13 ธันวาคม 2569" (uses the last day) ----------
+  var TH_M = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+  function dayKey(d) {
+    d = String(d || ''); var y = /(25\d\d)/.exec(d), m = -1;
+    TH_M.forEach(function (x, i) { if (d.indexOf(x) >= 0) m = i; });
+    var days = d.replace(/25\d\d/, '').match(/\d{1,2}/g);
+    if (!y || m < 0 || !days) return 0;
+    return (+y[1]) * 10000 + (m + 1) * 100 + (+days[days.length - 1]);
   }
-  function withPhotos(feed) {
-    var used = {}, rnd = function (a) { return a[Math.floor(Math.random() * a.length)]; };
-    var free = function (a) { return a.filter(function (x) { return !used[x]; }); };
-    var jobs = feed.items.map(function (n) { return { n: n, t: cands(n.title || ''), c: cands(n.cat || '') }; });
-    jobs.sort(function (x, y) { return (x.t.length || 99) - (y.t.length || 99); });   // most specific headline first
-    jobs.forEach(function (j) {
-      var tiers = j.t.concat(j.c, [GENERAL, ALL]), pick;     // best-fitting topic first, random inside it
-      for (var i = 0; i < tiers.length && !pick; i++) pick = rnd(free(tiers[i]));
-      pick = pick || rnd(j.t.concat(j.c)[0] || GENERAL);
-      used[pick] = 1; j.n.img = N(pick);
-    });
+  function newestFirst(feed) {
+    feed.items = feed.items.map(function (n, i) { return { n: n, i: i, k: dayKey(n.date) }; })
+      .sort(function (x, y) { return (y.k - x.k) || (x.i - y.i); }).map(function (x) { return x.n; });
     return feed;
   }
 
@@ -88,7 +69,7 @@
     }
     if (n.sources.length) {
       var src = el('div', 'display: flex; flex-wrap: wrap; gap: 8px; align-items: center');
-      src.append(el('span', 'font-size: 14px; color: #485466', 'แหล่งข่าว:'));
+      src.append(el('span', 'font-size: 14px; color: #485466', 'แหล่งอ้างอิง (Reference):'));
       n.sources.forEach(function (s) { var a = el('a', 'font-weight: 700; font-size: 15px; color: #1e5ac6', (s.name || 'อ่านต้นฉบับ') + ' ↗'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; src.append(a); });
       box.append(src);
     }
@@ -101,7 +82,7 @@
 
   // ---------- carousel ----------
   function render(feed) {
-    feed = withPhotos(feed);
+    feed = newestFirst(feed);
     if (!feed.items.length) return;
     if (sub && feed.week) sub.textContent = 'ข่าวสัปดาห์นี้ · สัปดาห์ที่ ' + feed.week + ' (' + feed.range + ') อัปเดตอัตโนมัติทุกวันจันทร์ จาก Excise Weekly Insight กดการ์ดเพื่ออ่านสรุป';
     var wrap = el('div', 'display: flex; flex-direction: column; gap: 14px');
@@ -118,17 +99,25 @@
     track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 340, behavior: 'smooth' }); } });
     var CARD = 'flex: 0 0 clamp(280px, 31%, 380px); scroll-snap-align: start; background: #fff; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; text-align: left; color: #2d3648';
     feed.items.forEach(function (n) {
-      var c = el('button', CARD + '; border: 0; padding: 0; cursor: pointer; font: inherit');
-      c.className = 'news'; c.setAttribute('role', 'listitem');
+      var c = el('div', CARD); c.className = 'news'; c.setAttribute('role', 'listitem');
+      var open = el('button', 'border: 0; padding: 0; margin: 0; background: none; cursor: pointer; font: inherit; color: inherit; text-align: left; display: flex; flex-direction: column; flex: 1');
+      open.setAttribute('aria-label', 'อ่านสรุปข่าว: ' + n.title);
       var img = el('img', 'width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block'); img.src = n.img; img.alt = ''; img.loading = 'lazy';
-      var b = el('span', 'padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1');
+      var b = el('span', 'padding: 20px 22px 14px; display: flex; flex-direction: column; gap: 10px; flex: 1');
       var meta = el('span', 'display: flex; flex-wrap: wrap; gap: 8px; align-items: center');
       meta.append(el('span', 'background: #123069; color: #fff; font-weight: 700; font-size: 12px; padding: 5px 10px; border-radius: 999px', n.cat), el('span', 'font-size: 13px; color: #485466', n.date));
       b.append(meta, el('span', 'font-family: Kanit, sans-serif; font-weight: 700; font-size: 19px; line-height: 1.4; color: #123069', n.title));
       if (n.summary) b.append(el('span', 'font-size: 15px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden', n.summary));
-      b.append(el('span', 'margin-top: auto; font-weight: 700; color: #1e5ac6', n.summary ? 'อ่านสรุปข่าว →' : 'ดูข่าว →'));
-      c.append(img, b);
-      c.addEventListener('click', function () { if (n.summary || !n.sources.length) openStory(n); else window.open(n.sources[0].url, '_blank', 'noopener'); });
+      b.append(el('span', 'margin-top: auto; font-weight: 700; color: #1e5ac6', 'อ่านสรุปข่าว →'));
+      open.append(img, b);
+      open.addEventListener('click', function () { openStory(n); });
+      c.append(open);
+      if (n.sources.length) {
+        var ref = el('div', 'padding: 12px 22px 18px; margin: 0 22px; padding-left: 0; padding-right: 0; border-top: 2px solid #eaf0f9; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 14px');
+        ref.append(el('span', 'color: #485466', 'แหล่งอ้างอิง (Reference):'));
+        n.sources.forEach(function (s) { var a = el('a', 'font-weight: 700; color: #1e5ac6', (s.name || 'ต้นฉบับ') + ' ↗'); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; ref.append(a); });
+        c.append(ref);
+      }
       track.append(c);
     });
     var more = el('a', CARD + '; background: #123069; color: #fff; text-decoration: none; padding: 28px; justify-content: center; gap: 12px');
