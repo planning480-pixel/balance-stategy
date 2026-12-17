@@ -15,6 +15,9 @@
     i += 'const ARTICLES = '.length;
     var j = html.indexOf('\n    ];', i); if (j < 0) throw new Error('no end');
     var arts = JSON.parse(html.slice(i, j + 6));
+    // Use Insight's own picture picker (IMG_POOL … assignArticleImages) so each story gets the same picture as on Insight.
+    var a0 = html.indexOf('const IMG_POOL'), a1 = html.indexOf('const ARCHIVE', a0);
+    if (a0 > 0 && a1 > a0) { try { new Function('ARTICLES', html.slice(a0, a1))(arts); } catch (e) { /* keep each article's own image */ } }
     var wk = /CURRENT_EDITION\s*=\s*\{[^}]*week:\s*"([^"]+)"[^}]*range:\s*"([^"]+)"/.exec(html);
     return {
       week: wk ? wk[1] : '', range: wk ? wk[2] : '',
