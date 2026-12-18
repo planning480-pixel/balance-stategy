@@ -78,3 +78,21 @@
   eps.forEach(function (b, k) { b.addEventListener('click', function () { if (k === cur && media) toggle(); else select(k, true); }); });
   select(0, false);
 })();
+
+/* BALANCE VDO: chapter list jumps to a time; only one video/podcast plays at a time. */
+(function () {
+  var box = document.querySelector('[data-vdo]'); if (!box) return;
+  var v = box.querySelector('video'); if (!v) return;
+  box.querySelectorAll('[data-seek]').forEach(function (li) {
+    li.setAttribute('role', 'button'); li.tabIndex = 0; li.style.cursor = 'pointer';
+    li.title = 'ข้ามไปช่วงนี้';
+    var go = function () { v.currentTime = +li.getAttribute('data-seek'); v.play().catch(function () {}); };
+    li.addEventListener('click', go);
+    li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    li.addEventListener('mouseenter', function () { li.style.background = 'rgba(255,255,255,0.18)'; });
+    li.addEventListener('mouseleave', function () { li.style.background = 'rgba(255,255,255,0.08)'; });
+  });
+  document.addEventListener('play', function (e) {
+    document.querySelectorAll('audio, video').forEach(function (m) { if (m !== e.target && !m.paused) m.pause(); });
+  }, true);
+})();
