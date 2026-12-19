@@ -86,6 +86,8 @@ def page(name):
         script += '\n<script src="/news-feed.js" defer></script>'
     if 'data-pod' in body:
         script += '\n<script src="/player.js" defer></script>'
+    if 'data-vdo-play' in body:
+        script += '\n<script src="/vdo-play.js" defer></script>'
     if 'data-yt=' in body:
         script += """
 <script>

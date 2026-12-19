@@ -194,3 +194,4 @@ async function visits() {
   } catch (e) { badge.remove(); }
 }
 visits();
+
