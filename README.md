@@ -58,3 +58,8 @@ Import repo นี้ใน Vercel → Framework Preset เลือก **Other*
 - `motion.js`: การ์ดค่อย ๆ เลื่อนขึ้นตอนเลื่อนหน้า ตัวเลขใหญ่นับขึ้น ปุ่มขยับเมื่อชี้ (ทุกหน้า)
 - เครื่องที่ตั้ง "ลดการเคลื่อนไหว" จะเห็นภาพสุดท้ายทันที ไม่มีการขยับ
 - ถ้าจะปิด: ลบบรรทัด `motion.js` หรือ `balance-scene.js` ใน `tools/build_site.py` แล้ว build ใหม่
+
+### ฉาก 3D รุ่น 2 "ทำไมต้องสมดุลทั้ง 4 ด้าน?" (23 ธ.ค. 2569)
+- ข้อความทั้งหมดอยู่ใน `SIDES` และ `say()` ของ `balance-scene.js`
+- ฉากหลังและวัสดุอยู่ใน `assets/scene/` (ภาพกรุงเทพฯ ของกรม, แสงจาก Poly Haven ผ่าน @pmndrs/assets, ต้นไม้จาก ez-tree สัญญาอนุญาต MIT)
+- ย้อนกลับรุ่นเดิม: คัดลอก `tools/scene3d/v1/balance-3d.js` และ `balance-scene.js` ทับไฟล์ที่ราก แล้ว push (หรือ `git checkout 81863ab -- balance-3d.js balance-scene.js`)

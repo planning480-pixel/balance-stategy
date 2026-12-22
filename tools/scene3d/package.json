@@ -10,7 +10,9 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@dgreenheck/ez-tree": "^1.1.0",
     "@fontsource/kanit": "^5.3.1",
+    "@pmndrs/assets": "^1.7.0",
     "esbuild": "^0.28.2",
     "opentype.js": "^2.0.2",
     "three": "^0.188.0"
