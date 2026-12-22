@@ -24,10 +24,10 @@
   document.head.appendChild(css);
   function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 
-  var sec = h('section', 'bs'); sec.id = 'balance'; old.id = 'balance-plan'; sec.setAttribute('aria-label', 'สมดุล 4 ด้าน');
+  var sec = h('section', 'bs'); sec.id = 'balance-3d'; sec.setAttribute('aria-label', 'สมดุล 4 ด้าน');
   var head = h('div', 'bs-h'), stage = h('div', 'bs-stage'), status = h('p', 'bs-s'); status.setAttribute('aria-live', 'polite');
   head.append(h('h2', '', 'สมดุล 4 ด้าน ไปพร้อมกัน'), h('p', '', 'แตะด้านใดด้านหนึ่งเพื่อเอาออก แล้วดูว่าเกิดอะไรขึ้น'));
-  sec.append(head, stage, status); old.parentNode.insertBefore(sec, old);
+  sec.append(head, stage, status); old.parentNode.insertBefore(sec, old.nextSibling);
   var on = [false, false, false, false], S3 = null, playing = true, timers = [];
   var labels = NAMES.map(function (n, i) { var b = h('button', 'bs-l', n); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.style.visibility = 'hidden'; b.addEventListener('click', function () { flip(i); }); stage.appendChild(b); return b; });
 
