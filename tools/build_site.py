@@ -88,6 +88,8 @@ def page(name):
         script += '\n<script src="/player.js" defer></script>'
     if 'data-vdo-play' in body:
         script += '\n<script src="/vdo-play.js" defer></script>'
+    if name == 'Main.dc.html':
+        script += '\n<script src="/balance-scene.js"></script>'
     if 'data-yt=' in body:
         script += """
 <script>
@@ -117,6 +119,7 @@ document.querySelectorAll('a[data-ytlink]').forEach(function (a) { a.target = '_
 <link rel="icon" href="/assets/3d5ca0943d50b51dc2208c72b47eef98.png">
 {helmet.strip()}
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/motion.js"></script>
 </head>
 <body>
 {body.strip()}
