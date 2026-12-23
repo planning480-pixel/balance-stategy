@@ -129,6 +129,10 @@ document.querySelectorAll('a[data-ytlink]').forEach(function (a) { a.target = '_
 </body>
 </html>
 '''
+    if name == 'Why.dc.html':   # the game places its card and labels with transforms, so the reduced-motion reset must not touch it
+        rule = '*{transition:none!important;transform:none!important'
+        assert rule in html
+        html = html.replace(rule, '*:not(.wg *){transition:none!important;transform:none!important')
     (OUT / out).write_text(fix_links(html))
     print('wrote', out, 'interactive' if dynamic else '')
 
