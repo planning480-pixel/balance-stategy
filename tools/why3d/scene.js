@@ -6,7 +6,7 @@ const A = '/assets/scene/';
 const img = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = A + src; });
 
 export async function create(stage, opts) {
-  const still = opts.still, small = stage.clientWidth < 700, YEARS = opts.years, COL = { oil: 0xd87400, car: 0x25a9ea, oth: 0x0f3fa8 };
+  const still = opts.still, small = stage.clientWidth < 700, YEARS = opts.years, COL = { oil: 0xd87400, car: 0x25a9ea, tob: 0x1f9a4e, oth: 0x0f3fa8 };
   const R = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   const [iEnv, iCity, iStone] = await Promise.all([img('env.jpg'), img('city.jpg'), img('stone.jpg')]);
   R.toneMapping = T.NeutralToneMapping; const cv = R.domElement; cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block'; cv.setAttribute('aria-hidden', 'true'); stage.prepend(cv);
@@ -69,12 +69,12 @@ export async function create(stage, opts) {
   }
   const HS = small ? 5.4 : 3.9;                                    // height that stands for the full scale of round 1
   const F1 = 640000, F2 = 280000, F3 = 700000, sp = 1.22;
-  const r1 = YEARS.map((y, i) => { const t = tank((i - (YEARS.length - 1) / 2) * sp, .44, HS, [COL.oth, COL.car, COL.oil], F1); t.d = y; return t; });
-  const r2 = [-1, 1].map(s => tank(GAP + s * 1.35, .92, 4, [COL.car], F2)), r3 = tank(GAP * 2, 1.35, 4.5, [COL.oth, COL.car, COL.oil], F3);
+  const r1 = YEARS.map((y, i) => { const t = tank((i - (YEARS.length - 1) / 2) * sp, .44, HS, [COL.oth, COL.tob, COL.car, COL.oil], F1); t.d = y; return t; });
+  const r2 = [-1, 1].map(s => tank(GAP + s * 1.35, .92, 4, [COL.car], F2)), r3 = tank(GAP * 2, 1.35, 4.5, [COL.oth, COL.tob, COL.car, COL.oil], F3);
   const rod = (w, r = .02) => { const m = new T.Mesh(new T.CylinderGeometry(r, r, w, 12), new T.MeshStandardMaterial({ color: 0xffd278, metalness: .6, roughness: .3, emissive: 0xffb23a, emissiveIntensity: .55 })); m.rotation.z = Math.PI / 2; S.add(m); return m; };
   const ring = (r, c = 0xffd278) => { const m = new T.Mesh(new T.TorusGeometry(r, .028, 12, 90), new T.MeshStandardMaterial({ color: c, metalness: .5, roughness: .3, emissive: 0xffb23a, emissiveIntensity: .7 })); m.rotation.x = Math.PI / 2; S.add(m); return m; };
   const y1 = v => FLOOR + v / F1 * HS, y2 = v => FLOOR + v / F2 * 4, y3 = v => FLOOR + v / F3 * 4.5;
-  const ref = rod(sp * 7 + .9, .014); ref.position.set(0, y1(YEARS[0].car + YEARS[0].oth), .5); ref.visible = false;
+  const ref = rod(sp * 7 + .9, .014); ref.position.set(0, y1(YEARS[0].car + YEARS[0].tob + YEARS[0].oth), .5); ref.visible = false;
   const guess = ring(.98); guess.position.x = GAP + 1.35; guess.visible = false; const goal = ring(1.42); goal.position.set(GAP * 2, y3(opts.target), 0);
   { const tk = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .55 }); for (let i = 1; i < 7; i++) { const m = new T.Mesh(new T.TorusGeometry(1.352, .006, 6, 30, .42), tk); m.rotation.set(Math.PI / 2, 0, -Math.PI / 2 - .21 + .5); m.rotation.z = Math.PI / 2 - .21; m.position.set(GAP * 2, y3(i * 1e5), 0); S.add(m); } }
 
@@ -85,7 +85,7 @@ export async function create(stage, opts) {
   // ---------- motion ----------
   let round = 1, cx = 0, cv0 = 0, zoom = [1, 0, 0, 0], wide = 0, shift = 0, oil = 1, clock = 0, raf = 0, last = 0, vis = false, glow = 0, glowT = 0, px = 0, pxs = 0;
   const V = new T.Vector3(), setT = (t, a) => a.forEach((v, i) => { t.L[i].t = v; });
-  function apply1() { r1.forEach((t, i) => { t.wait = still ? 0 : i * .07; t.want = [t.d.oth, t.d.car, t.d.oil * oil]; }); }
+  function apply1() { r1.forEach((t, i) => { t.wait = still ? 0 : i * .07; t.want = [t.d.oth, t.d.tob, t.d.car, t.d.oil * oil]; }); }
   function sim(dt) {
     clock += dt; time.value = clock;
     const e = (a, b, k) => a + (b - a) * Math.min(1, dt * k), goalX = (round - 1) * GAP, zi = round === 1 && wide && !small ? 3 : round - 1; const ac = (goalX - cx) * 9 - cv0 * 6; cv0 += ac * dt; cx += cv0 * dt;
