@@ -90,6 +90,8 @@ def page(name):
         script += '\n<script src="/vdo-play.js" defer></script>'
     if name == 'Main.dc.html':
         script += '\n<script src="/balance-scene.js"></script>'
+    if name == 'DG.dc.html':
+        script += '\n<script src="/dg-cartoon.js" defer></script>'
     if name == 'Why.dc.html':
         script += '\n<script src="/why-game.js"></script>'
     if 'data-yt=' in body:

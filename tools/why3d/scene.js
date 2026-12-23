@@ -146,8 +146,8 @@ export async function create(stage, opts) {
     V.project(cam); return [(V.x + 1) / 2 * stage.clientWidth, (1 - V.y) / 2 * stage.clientHeight];
   }
   let q = 1, slow = 0;
-  function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; R.setPixelRatio(Math.min(devicePixelRatio || 1, w < 700 ? 2 : 1.6) * q); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (!raf) draw(); }
-  function loop(now) { const ms = now - last; last = now; if (ms > 30 && ms < 400) { if (++slow > 40 && q > .5) { q -= .2; slow = 0; const k = raf; raf = 1; resize(); raf = k; } } else if (slow > 0) slow -= .5;
+  function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; R.setPixelRatio(Math.max(Math.min(1.25, devicePixelRatio || 1), Math.min(devicePixelRatio || 1, w < 700 ? 2 : 1.75) * q)); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (!raf) draw(); }
+  function loop(now) { const ms = now - last; last = now; if (ms > 34 && ms < 400) { if (++slow > 60 && q > .5) { q -= .2; slow = 0; const k = raf; raf = 1; resize(); raf = k; } } else if (slow > 0) slow -= .5;
     const dt = Math.min(.05, ms / 1000 || .016), n = Math.max(1, Math.ceil(dt / .009)); for (let i = 0; i < n; i++) sim(dt / n); draw(); raf = vis ? requestAnimationFrame(loop) : 0; }
   const settle = () => { if (still) { for (let k = 0; k < 700; k++) sim(.009); dots.visible = false; draw(); } };
   new ResizeObserver(resize).observe(stage); resize();

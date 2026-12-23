@@ -73,3 +73,12 @@ Import repo นี้ใน Vercel → Framework Preset เลือก **Other*
 - รถยนต์ (`assets/scene/car.bin`) ดัดแปลงจาก "Car Concept" © 2024 Darmstadt Graphics Group GmbH โดย Eric Chadwick (CC BY 4.0) ตัดโลโก้และป้ายทะเบียนออก ย่อด้วย `tools/why3d/car.mjs` ต้องคงเครดิตไว้ท้ายเกม
 - สร้างฉากใหม่: ใช้ esbuild ชุดเดียวกับ `tools/scene3d` แปลง `tools/why3d/scene.js` เป็น `why-3d.js`
 - เอาเกมออก: ลบบรรทัด `<script ... /why-game.js>` ใน `why.html`
+
+### ฉาก "ทำไมต้องสมดุลทั้ง 4 ด้าน?" รุ่น 3 (23 ธ.ค. 2569)
+- ภาพเรนเดอร์ล่วงหน้าด้วย Blender (Cycles) แยกเป็นชั้นใน `assets/bv3/` (`l` = จอใหญ่, `s` = มือถือ) แล้ว `balance-view.js` นำมาขยับด้วย WebGL จึงคมทุกเครื่อง
+- ข้อความ ป้าย และปุ่มเพลงอยู่ใน `balance-scene.js` เพลงอยู่ที่ `assets/audio/cozy-latte.mp3` ปิดไว้ก่อน ผู้ชมกดเปิดเอง
+- เรนเดอร์ใหม่: `pip install bpy` แล้วรัน `tools/balance-v3/passes.py` ตามด้วย `pack.py`
+- ย้อนกลับรุ่น 2: คัดลอก `tools/scene3d/v2/balance-3d.js` และ `balance-scene.js` มาไว้ที่ราก แล้ว push
+
+### การ์ตูนอธิบดีขยับได้ (หน้าสารอธิบดี)
+- `dg-cartoon.js` + `assets/dg/` ตัดชั้นจากภาพเดิมด้วย `tools/dg-cartoon/cut.py` หายใจ กะพริบตา มองตามเมาส์ แตะแล้วก้มไหว้

@@ -1,5 +1,5 @@
-/* Home page "ทำไมต้องสมดุลทั้ง 4 ด้าน": page part. The WebGL part is /balance-3d.js (three.js, source in tools/scene3d),
-   loaded only when the visitor gets near. If a device cannot run it, the still picture /assets/balance-3d-v2.webp stays instead.
+/* Home page "ทำไมต้องสมดุลทั้ง 4 ด้าน": page part. The moving picture is /balance-view.js (layers rendered in Blender,
+   source in tools/balance-v3), loaded only when the visitor gets near. If a device cannot run it, the still picture /assets/balance-3d-v3.webp stays instead.
    Flow: the four sides land, the city brightens -> visitor lifts one side, the city turns to rain and a card says what is lost ->
    puts it back -> after all four, the answer. All wording is in SIDES and T below. */
 (function () {
@@ -34,8 +34,10 @@
     '.bs-a a,.bs-a button{border:0;cursor:pointer;text-decoration:none;text-align:center;min-height:46px;padding:11px 22px;border-radius:999px;background:#1e5ac6;color:#fff;font:700 16px/1.4 Kanit,"Noto Sans Thai",sans-serif;transition:transform .18s,background .18s}',
     '.bs-a a:hover,.bs-a button:hover{transform:translateY(-2px);background:#123069}.bs-a .b2{background:#eaf0f9;color:#123069}.bs-a .b2:hover{background:#d5deea}',
     '.bs-n{flex:0 0 auto;font:700 15px/1.3 Kanit,"Noto Sans Thai",sans-serif;color:#485466;text-align:center}.bs-n em{display:block;font-style:normal;font-size:28px;color:#123069}',
+    '.bs-m{position:absolute;z-index:4;right:22px;top:22px;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:9px 18px 9px 14px;border:0;border-radius:999px;cursor:pointer;background:rgba(255,255,255,.92);color:#123069;font:700 15px/1.3 Kanit,"Noto Sans Thai",sans-serif;transition:background .2s}.bs-m:hover{background:#ffd278}.bs-m:focus-visible{outline:3px solid #ffd278;outline-offset:3px}',
+    '.bs-m i{display:flex;align-items:flex-end;gap:3px;width:18px;height:16px}.bs-m i u{flex:1;height:100%;border-radius:2px;background:#1e5ac6;transform:scaleY(.25);transform-origin:50% 100%}.bs-m i svg{width:18px;height:16px}.bs-m:not(.on) i u,.bs-m.on i svg{display:none}.bs-m.on i u{animation:bsM .9s ease-in-out infinite alternate}.bs-m.on i u:nth-child(2){animation-duration:.62s}.bs-m.on i u:nth-child(3){animation-duration:.76s}@keyframes bsM{to{transform:scaleY(1)}}@media(prefers-reduced-motion:reduce){.bs-m.on i u{animation:none;transform:scaleY(.8)}}',
     '@media(max-width:900px){.bs{scroll-margin-top:165px}}',
-    '@media(max-width:700px){.bs-stage{height:min(128vw,560px)}.bs-h{top:22px}.bs-h h2{font-size:27px}.bs-l{font-size:14px;padding:8px 12px;max-width:46vw;white-space:normal;border-radius:22px}.bs-l i{margin-right:6px}' +
+    '@media(max-width:700px){.bs-stage{height:min(116vw,520px)}.bs-h{top:20px}.bs-h h2{font-size:25px}.bs-m{right:12px;top:62px;padding:9px 13px}.bs-m span{display:none}.bs-l{font-size:14px;padding:8px 12px;max-width:46vw;white-space:normal;border-radius:22px}.bs-l i{margin-right:6px}' +
       '.bs-c{position:relative;left:auto;bottom:auto;transform:none;width:auto;margin:-26px 14px 22px;flex-wrap:wrap;gap:12px 16px;min-height:176px;align-content:center;padding:18px}.bs-t{flex:1 1 200px}.bs-t b{font-size:19px}.bs-t span{font-size:16px}.bs-a{flex:1 1 100%;flex-direction:row}.bs-a>*{flex:1}}'
   ].join('\n');
   document.head.appendChild(css);
@@ -54,6 +56,13 @@
     b.addEventListener('click', function () { flip(i); }); b.addEventListener('pointerenter', function () { if (S3) S3.hover(i); }); b.addEventListener('pointerleave', function () { if (S3) S3.hover(-1); });
     stage.appendChild(b); return b;
   });
+  // music: off until the visitor asks; fades, and rests while the scene is off screen
+  var song = null, want = false, fadeId = 0, mus = h('button', 'bs-m'), mi = h('i'), ms = h('span', '', 'เปิดเพลง'); mi.innerHTML = '<svg viewBox="0 0 18 16" aria-hidden="true"><path d="M6 12.5V2.6L15 1v9.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="3.9" cy="12.6" r="2.5" fill="currentColor"/><circle cx="12.9" cy="10.8" r="2.5" fill="currentColor"/></svg><u></u><u></u><u></u>'; mus.append(mi, ms); mus.type = 'button'; mus.setAttribute('aria-pressed', 'false'); mus.setAttribute('aria-label', 'เปิดเพลงประกอบ'); stage.append(mus);
+  function fade(to) { clearInterval(fadeId); if (to && song.paused) { var p = song.play(); if (p) p.catch(function () { want = false; mark(); }); } fadeId = setInterval(function () { var v = song.volume + (to > song.volume ? .02 : -.03); if ((to && v >= to) || (!to && v <= 0)) { v = to; clearInterval(fadeId); if (!to) song.pause(); } song.volume = Math.max(0, Math.min(1, v)); }, 40); }
+  function mark() { mus.classList.toggle('on', want); mus.setAttribute('aria-pressed', want); ms.textContent = want ? 'ปิดเพลง' : 'เปิดเพลง'; mus.setAttribute('aria-label', want ? 'ปิดเพลงประกอบ' : 'เปิดเพลงประกอบ'); }
+  mus.addEventListener('click', function () { want = !want; if (!song) { song = new Audio('/assets/audio/cozy-latte.mp3'); song.loop = true; song.volume = 0; } mark(); fade(want ? .45 : 0); });
+  function songSeen(v) { if (song && want) fade(v && !document.hidden ? .45 : 0); }
+  document.addEventListener('visibilitychange', function () { songSeen(inView); });
   function btn(t, fn, cls) { var b = h('button', cls || '', t); b.type = 'button'; b.addEventListener('click', fn); return b; }
   function show(title, body, acts, bad) {
     card.classList.toggle('bad', !!bad); txt.replaceChildren(h('b', '', title), h('span', '', body)); act.replaceChildren.apply(act, acts || []); act.style.display = acts && acts.length ? '' : 'none';
@@ -80,7 +89,7 @@
     set(i, !on[i]); if (!on[i]) { seen[i] = true; say(); hint(); } else { lastBack = i; if (!on.every(Boolean) || still) say(); }   // when everything is back, onFull speaks as the plate levels
   }
   function again() { done = false; seen = [false, false, false, false]; lastBack = -1; if (S3.calm) S3.calm(); say(); }
-  function poster() { if (stage.querySelector('.bs-p')) return; var i = h('img', 'bs-p'); i.src = '/assets/balance-3d-v2.webp'; i.alt = 'จานหินอ่อนที่มีรายได้ของรัฐ สุขภาพของประชาชน สิ่งแวดล้อม และธุรกิจ อยู่ครบ 4 ด้าน ตรงกลางเป็นคำว่า BALANCE ฉากหลังเป็นกรุงเทพฯ ยามเช้า'; stage.prepend(i); playing = false; done = true; labels.forEach(function (l) { l.remove(); }); var a = h('a', '', 'ดู 5 ยุทธศาสตร์'); a.href = '/strategy'; show('เพราะทั้ง 4 ด้านค้ำกันอยู่ ขาดด้านเดียวก็เสียสมดุล', 'ครบทั้ง 4 ด้าน ภาษีสรรพสามิตจึงเป็นกลไกขับเคลื่อนเศรษฐกิจ สังคม และสิ่งแวดล้อมได้อย่างยั่งยืน', [a]); }
+  function poster() { if (stage.querySelector('.bs-p')) return; var i = h('img', 'bs-p'); i.src = '/assets/balance-3d-v3.webp'; i.alt = 'จานหินอ่อนที่มีรายได้ของรัฐ สุขภาพของประชาชน สิ่งแวดล้อม และธุรกิจ อยู่ครบ 4 ด้าน ตรงกลางเป็นคำว่า BALANCE ฉากหลังเป็นกรุงเทพฯ ยามเช้า'; stage.prepend(i); playing = false; done = true; labels.forEach(function (l) { l.remove(); }); var a = h('a', '', 'ดู 5 ยุทธศาสตร์'); a.href = '/strategy'; show('เพราะทั้ง 4 ด้านค้ำกันอยู่ ขาดด้านเดียวก็เสียสมดุล', 'ครบทั้ง 4 ด้าน ภาษีสรรพสามิตจึงเป็นกลไกขับเคลื่อนเศรษฐกิจ สังคม และสิ่งแวดล้อมได้อย่างยั่งยืน', [a]); }
   function full() { playing = false; say(); }
   function play() {
     if (still) { [0, 1, 2, 3].forEach(function (i) { set(i, true); }); full(); return; }
@@ -91,21 +100,21 @@
   var ready, started = false, inView = false, near = false;
   function load() {
     if (ready) return; ready = true;
-    import('/balance-3d.js').then(function (m) { return m.create(stage, { still: still, labels: labels, onFull: full, look: function (w) { return w > 700 ? -.42 : -.35; } }); }).then(function (s) {
+    import('/balance-view.js').then(function (m) { return m.create(stage, { still: still, labels: labels, onFull: full, low: function () { return card.parentNode === stage ? card.offsetTop - 7 : stage.clientHeight - 28; }, frame: function (w, h) { var t = head.offsetTop + head.offsetHeight + (w > 700 ? 6 : 34); return [t, w > 700 ? h - card.offsetHeight - 26 + 22 : h - 34]; } }); }).then(function (s) {
       S3 = s; window.__bs = s; s.canvas.classList.add('in'); if (still) labels.forEach(function (l) { l.style.opacity = 1; });
       s.canvas.addEventListener('webglcontextlost', function () { s.show(false); s.canvas.remove(); S3 = null; poster(); });
       s.show(inView); go();
-    }).catch(function (e) { if (window.console) console.warn('balance-3d', e); poster(); });
+    }).catch(function (e) { if (window.console) console.warn('balance-view', e); poster(); });
   }
   function go() { if (S3 && !started && near) { started = true; play(); } }
   if (!('IntersectionObserver' in window)) { near = inView = true; load(); }
   else {
     new IntersectionObserver(function (es) { if (es[0].isIntersecting) load(); }, { rootMargin: '1100px 0px' }).observe(stage);
-    new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.isIntersecting; if (e.intersectionRatio >= .4) near = true; if (S3) S3.show(inView); go(); }); }, { threshold: [0, .4] }).observe(stage);
+    new IntersectionObserver(function (es) { es.forEach(function (e) { if (inView !== e.isIntersecting) { inView = e.isIntersecting; songSeen(inView); } if (e.intersectionRatio >= .4) near = true; if (S3) S3.show(inView); go(); }); }, { threshold: [0, .4] }).observe(stage);
   }
 
   // mouse: the plate leans and the view shifts with the pointer. Drag: look around it. Tap an object: lift it off.
-  var down = null, moved = false, ui = function (e) { return e.target.closest('.bs-l,.bs-c'); };
+  var down = null, moved = false, ui = function (e) { return e.target.closest('.bs-l,.bs-c,.bs-m'); };
   stage.addEventListener('pointerdown', function (e) { if (ui(e)) return; down = e.clientX; moved = false; });
   stage.addEventListener('pointermove', function (e) {
     if (!S3 || still) return; var r = stage.getBoundingClientRect();
