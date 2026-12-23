@@ -56,13 +56,19 @@
     b.addEventListener('click', function () { flip(i); }); b.addEventListener('pointerenter', function () { if (S3) S3.hover(i); }); b.addEventListener('pointerleave', function () { if (S3) S3.hover(-1); });
     stage.appendChild(b); return b;
   });
-  // music: off until the visitor asks; fades, and rests while the scene is off screen
-  var song = null, want = false, fadeId = 0, mus = h('button', 'bs-m'), mi = h('i'), ms = h('span', '', 'เปิดเพลง'); mi.innerHTML = '<svg viewBox="0 0 18 16" aria-hidden="true"><path d="M6 12.5V2.6L15 1v9.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="3.9" cy="12.6" r="2.5" fill="currentColor"/><circle cx="12.9" cy="10.8" r="2.5" fill="currentColor"/></svg><u></u><u></u><u></u>'; mus.append(mi, ms); mus.type = 'button'; mus.setAttribute('aria-pressed', 'false'); mus.setAttribute('aria-label', 'เปิดเพลงประกอบ'); stage.append(mus);
-  function fade(to) { clearInterval(fadeId); if (to && song.paused) { var p = song.play(); if (p) p.catch(function () { want = false; mark(); }); } fadeId = setInterval(function () { var v = song.volume + (to > song.volume ? .02 : -.03); if ((to && v >= to) || (!to && v <= 0)) { v = to; clearInterval(fadeId); if (!to) song.pause(); } song.volume = Math.max(0, Math.min(1, v)); }, 40); }
-  function mark() { mus.classList.toggle('on', want); mus.setAttribute('aria-pressed', want); ms.textContent = want ? 'ปิดเพลง' : 'เปิดเพลง'; mus.setAttribute('aria-label', want ? 'ปิดเพลงประกอบ' : 'เปิดเพลงประกอบ'); }
-  mus.addEventListener('click', function () { want = !want; if (!song) { song = new Audio('/assets/audio/cozy-latte.mp3'); song.loop = true; song.volume = 0; } mark(); fade(want ? .45 : 0); });
-  function songSeen(v) { if (song && want) fade(v && !document.hidden ? .45 : 0); }
-  document.addEventListener('visibilitychange', function () { songSeen(inView); });
+  // music: on from the start. Browsers refuse sound until the visitor has clicked, tapped or pressed a key, so it is tried when the
+  // scene appears and again on every such action until it is allowed. It fades, rests while the scene is off screen, and a visitor
+  // who turns it off keeps it off on later visits.
+  var song = null, want = true, on2 = false, heard = false, fadeId = 0, mus = h('button', 'bs-m'), mi = h('i'), ms = h('span'); mi.innerHTML = '<svg viewBox="0 0 18 16" aria-hidden="true"><path d="M6 12.5V2.6L15 1v9.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="3.9" cy="12.6" r="2.5" fill="currentColor"/><circle cx="12.9" cy="10.8" r="2.5" fill="currentColor"/></svg><u></u><u></u><u></u>'; mus.append(mi, ms); mus.type = 'button'; stage.append(mus);
+  try { want = localStorage.getItem('balance-music') !== 'off'; } catch (e) {}
+  function mark(v) { on2 = v; mus.classList.toggle('on', v); mus.setAttribute('aria-pressed', v); ms.textContent = v ? 'ปิดเพลง' : 'เปิดเพลง'; mus.setAttribute('aria-label', v ? 'ปิดเพลงประกอบ' : 'เปิดเพลงประกอบ'); } mark(false);
+  function fade(to, then) { clearInterval(fadeId); var from = song.volume, t0 = performance.now(), ms_ = to ? 1400 : 700; fadeId = setInterval(function () { var k = Math.min(1, (performance.now() - t0) / ms_); song.volume = from + (to - from) * k; if (k === 1) { clearInterval(fadeId); if (then) then(); } }, 40); }
+  function start() { if (!song) { song = new Audio('/assets/audio/cozy-latte.mp3'); song.loop = true; song.volume = 0; } var p = song.play(); (p || Promise.resolve()).then(function () { if (want && heard && !document.hidden) { mark(true); fade(.45); } else stop(); }, function () { mark(false); }); }
+  function stop() { if (song && !song.paused) fade(0, function () { song.pause(); }); if (!want) mark(false); }
+  function tune() { if (want && heard && !document.hidden) start(); else stop(); }
+  mus.addEventListener('click', function (e) { e.stopPropagation(); want = !on2; try { localStorage.setItem('balance-music', want ? 'on' : 'off'); } catch (x) {} tune(); });
+  ['click', 'touchend', 'keydown'].forEach(function (n) { document.addEventListener(n, function (e) { if (want && heard && !on2 && !mus.contains(e.target)) start(); }, { passive: true }); });
+  document.addEventListener('visibilitychange', tune);
   function btn(t, fn, cls) { var b = h('button', cls || '', t); b.type = 'button'; b.addEventListener('click', fn); return b; }
   function show(title, body, acts, bad) {
     card.classList.toggle('bad', !!bad); txt.replaceChildren(h('b', '', title), h('span', '', body)); act.replaceChildren.apply(act, acts || []); act.style.display = acts && acts.length ? '' : 'none';
@@ -110,7 +116,7 @@
   if (!('IntersectionObserver' in window)) { near = inView = true; load(); }
   else {
     new IntersectionObserver(function (es) { if (es[0].isIntersecting) load(); }, { rootMargin: '1100px 0px' }).observe(stage);
-    new IntersectionObserver(function (es) { es.forEach(function (e) { if (inView !== e.isIntersecting) { inView = e.isIntersecting; songSeen(inView); } if (e.intersectionRatio >= .4) near = true; if (S3) S3.show(inView); go(); }); }, { threshold: [0, .4] }).observe(stage);
+    new IntersectionObserver(function (es) { es.forEach(function (e) { inView = e.isIntersecting; var hr = e.intersectionRatio >= .2; if (hr !== heard) { heard = hr; tune(); } if (e.intersectionRatio >= .4) near = true; if (S3) S3.show(inView); go(); }); }, { threshold: [0, .2, .4] }).observe(stage);
   }
 
   // mouse: the plate leans and the view shifts with the pointer. Drag: look around it. Tap an object: lift it off.
