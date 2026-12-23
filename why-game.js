@@ -9,7 +9,7 @@
   var years = Object.keys(D).map(function (y) { var a = D[y]; return { y: +y, total: a[0], oil: a[1], car: a[2] + a[5], oth: a[0] - a[1] - a[2] - a[5] }; });
   var A = D[2562], B = D[2569], first = years[0], now = years[years.length - 1];
   var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); }, sg = function (p, d) { return (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p).toFixed(d === undefined ? 1 : d) + '%'; }, pc = function (a, b) { return (b / a - 1) * 100; };
-  var secs = document.querySelectorAll('section'), anchor = Array.prototype.filter.call(secs, function (s) { var h = s.querySelector('h2'); return h && /ฐานภาษีหลัก/.test(h.textContent); })[0]; if (!anchor) return;
+  var secs = document.querySelectorAll('section'), anchor = Array.prototype.filter.call(secs, function (s) { var h = s.querySelector('h2'); return h && /รายได้ยังโต แต่/.test(h.textContent); })[0]; if (!anchor) return;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var css = document.createElement('style'); css.textContent = [
