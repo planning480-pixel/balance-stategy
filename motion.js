@@ -16,7 +16,7 @@
     var vh = innerHeight, items = [];
     // blocks inside each section; a grid of cards is revealed card by card. Skip the first screen, so nothing visible blinks.
     document.querySelectorAll('section').forEach(function (sec) {
-      if (sec.closest('header, nav, dialog, .bs') || sec.parentElement.closest('section')) return;
+      if (sec.closest('header, nav, dialog, .bs, .wg') || sec.parentElement.closest('section')) return;
       var wrap = sec.firstElementChild && sec.firstElementChild.children.length ? sec.firstElementChild : sec;
       Array.prototype.forEach.call(wrap.children, function (el) {
         var kids = getComputedStyle(el).display === 'grid' && el.children.length > 1 && el.children.length < 13 ? el.children : [el];
@@ -35,7 +35,7 @@
     var rx = /^([^\d]{0,2})(\d[\d,]*(?:\.\d+)?)(\s?%?\+?)$/;
     var nums = [];
     document.querySelectorAll('b, strong, span, div, p').forEach(function (el) {
-      if (el.children.length || el.closest('header, nav, dialog, [data-vdo], .bs, #reviews')) return;
+      if (el.children.length || el.closest('header, nav, dialog, [data-vdo], .bs, .wg, #reviews')) return;
       var t = el.textContent.trim(), m = rx.exec(t);
       if (!m || parseFloat(getComputedStyle(el).fontSize) < 28) return;
       var n = parseFloat(m[2].replace(/,/g, '')); if (!(n >= 10 || m[3]) || m[2].charAt(0) === '0' || /^25\d\d$/.test(m[2]) || /^20\d\d$/.test(m[2])) return;

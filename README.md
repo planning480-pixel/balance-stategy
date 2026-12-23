@@ -63,3 +63,10 @@ Import repo นี้ใน Vercel → Framework Preset เลือก **Other*
 - ข้อความทั้งหมดอยู่ใน `SIDES` และ `say()` ของ `balance-scene.js`
 - ฉากหลังและวัสดุอยู่ใน `assets/scene/` (ภาพกรุงเทพฯ ของกรม, แสงจาก Poly Haven ผ่าน @pmndrs/assets, ต้นไม้จาก ez-tree สัญญาอนุญาต MIT)
 - ย้อนกลับรุ่นเดิม: คัดลอก `tools/scene3d/v1/balance-3d.js` และ `balance-scene.js` ทับไฟล์ที่ราก แล้ว push (หรือ `git checkout 81863ab -- balance-3d.js balance-scene.js`)
+
+### เกม "รายได้ยังโต แล้วทำไมต้องเปลี่ยน?" หน้าทำไมต้องเปลี่ยน (23 ธ.ค. 2569)
+- `why-game.js` (ข้อความ คำถาม และปุ่ม) + `why-3d.js` (ฉาก 3D) แทรกต่อจากหัวข้อ "รายได้ยังโต แต่ฐานภาษีหลักกำลังหดตัว"
+- ตัวเลขมาจากไฟล์ Excel ชีต "ฐานข้อมูล(รายปี)" เฉพาะแถวกรมสรรพสามิต ดึงด้วย `tools/why3d/extract.py` ได้ผลเป็น `tools/why3d/data.json`
+- ด่าน 3 เป็นการจำลองจากค่าเฉลี่ยปี 2562-2569 ไม่ใช่ประมาณการของกรม
+- สร้างฉากใหม่: ใช้ esbuild ชุดเดียวกับ `tools/scene3d` แปลง `tools/why3d/scene.js` เป็น `why-3d.js`
+- เอาเกมออก: ลบบรรทัด `<script ... /why-game.js>` ใน `why.html`

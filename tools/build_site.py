@@ -24,7 +24,7 @@ PAGES = {  # canvas file -> (output file, page title)
 DESC = 'แผนยุทธศาสตร์กรมสรรพสามิต ปี 2570–2574 BALANCE: Balance Today for Sustainable Tomorrow'
 VOID = {'img', 'br', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'area', 'col', 'embed', 'track', 'param', 'base'}
 
-ext = {f.split('.', 1)[0]: f.split('.', 1)[1] for f in os.listdir(OUT / 'assets')}
+ext = {f.split('.', 1)[0]: f.split('.', 1)[1] for f in os.listdir(OUT / 'assets') if '.' in f}
 
 
 def fix_links(s):
@@ -90,6 +90,8 @@ def page(name):
         script += '\n<script src="/vdo-play.js" defer></script>'
     if name == 'Main.dc.html':
         script += '\n<script src="/balance-scene.js"></script>'
+    if name == 'Why.dc.html':
+        script += '\n<script src="/why-game.js"></script>'
     if 'data-yt=' in body:
         script += """
 <script>
