@@ -1,11 +1,12 @@
 // The sea surface: camera-following geo-morphing grid, displaced by the FFT cascades, plus rogue waves,
 // whirlpools, an interactive wake field and a physically based water shader.
 import * as THREE from '../vendor/three-webgpu-r188.js';
+import { pow, sqrt, sq, finite } from './tslx.js';
 import { SIZES } from './spectrum.js';
 import { OceanFFT } from './ocean-fft.js';
 import { foamTexture } from './noise-tex.js';
 import { clamp, TAU } from './util.js';
-const { Fn, If, Loop, Discard, float, int, vec2, vec3, vec4, uniform, uniformArray, texture, screenCoordinate, positionWorld, cameraPosition, mix, max, min, abs, pow, exp, sqrt, sin, cos, atan, dot, normalize, saturate, smoothstep, fract, floor, length, varying, reflect, select, attribute, mod, clamp: tclamp, outputStruct } = THREE.TSL;
+const { Fn, If, Loop, Discard, float, int, vec2, vec3, vec4, uniform, uniformArray, texture, screenCoordinate, positionWorld, cameraPosition, mix, max, min, abs, exp, sin, cos, atan, dot, normalize, saturate, smoothstep, fract, floor, length, varying, reflect, select, attribute, mod, clamp: tclamp, outputStruct } = THREE.TSL;
 
 export const ROGUES = 3, WHIRLS = 2, HULLS = 4, OILS = 6, ISLES = 8, EMIT = 28;
 
@@ -43,7 +44,7 @@ export class Ocean {
       });
       h.addAssign(v.mul(U.dt)); h.mulAssign(exp(U.dt.mul(-0.35)));
       const ed = smoothstep(0, 0.06, min(p.x, min(p.y, min(float(S).sub(p.x), float(S).sub(p.y)))).div(S));
-      return vec4(tclamp(h, -3, 3).mul(ed), tclamp(v, -20, 20).mul(ed), min(f, 1.4).mul(ed), 1);
+      return finite(vec4(tclamp(h, -3, 3).mul(ed), tclamp(v, -20, 20).mul(ed), min(f, 1.4).mul(ed), 1));
     })();
     this.wq = new THREE.QuadMesh(m); this.nEm = 0;
   }
@@ -62,7 +63,7 @@ export class Ocean {
 
   _rogueH(i, x) { // displaced height + slope of a travelling wall of water
     const U = this.u, a = U.rogue.element(i), p = U.rogueP.element(i), d = x.sub(a.xy).toVar(), s = dot(d, a.zw).toVar(), l = d.x.mul(a.w.negate()).add(d.y.mul(a.z)).div(p.z), w = select(s.greaterThan(0), p.y.mul(0.62), p.y.mul(1.25)).toVar();
-    const e = exp(s.div(w).pow(2).negate()).mul(exp(l.pow(4).negate())).mul(p.x).toVar(); return { h: e, ds: e.mul(-2).mul(s).div(w.mul(w)), dir: a.zw, s, w };
+    const e = exp(sq(s.div(w)).negate()).mul(exp(sq(sq(l)).negate())).mul(p.x).toVar(); return { h: e, ds: e.mul(-2).mul(s).div(w.mul(w)), dir: a.zw, s, w };
   }
 
   _mesh() {
@@ -78,7 +79,7 @@ export class Ocean {
       const f0 = smoothstep(4200, 1800, dist), f1 = smoothstep(q.grid * 1.9, q.grid * 0.8, dist);
       p.addAssign(maps[0].disp.sample(w.div(SIZES[0])).level(0).xyz.mul(f0)); p.addAssign(maps[1].disp.sample(w.div(SIZES[1])).level(0).xyz.mul(f1));
       if (hq) p.addAssign(maps[2].disp.sample(w.div(SIZES[2])).level(0).xyz.mul(smoothstep(34, 14, dist)));
-      Loop(ROGUES, ({ i }) => { If(U.rogueP.element(i).x.greaterThan(0.01), () => { const r = this._rogueH(i, p.xz); p.y.addAssign(r.h); p.xz.addAssign(r.dir.mul(r.h.mul(0.34).mul(exp(r.s.div(r.w).sub(0.2).pow(2).negate())))); }); });
+      Loop(ROGUES, ({ i }) => { If(U.rogueP.element(i).x.greaterThan(0.01), () => { const r = this._rogueH(i, p.xz); p.y.addAssign(r.h); p.xz.addAssign(r.dir.mul(r.h.mul(0.34).mul(exp(sq(r.s.div(r.w).sub(0.2)).negate())))); }); });
       Loop(WHIRLS, ({ i }) => { const v = U.whirl.element(i).toVar(); If(v.w.greaterThan(0.01), () => { const r2 = p.xz.sub(v.xy).div(v.z).toVar(), rr = dot(r2, r2); p.y.subAssign(v.w.mul(exp(rr.mul(-2.6))).add(v.w.mul(0.35).mul(exp(rr.mul(-0.7))))); }); });
       const wu = p.xz.sub(U.wakeO).div(this.WD).add(0.5); p.y.addAssign(this.wake.sample(wu).level(0).r.mul(smoothstep(105, 70, max(abs(p.x.sub(U.wakeO.x)), abs(p.z.sub(U.wakeO.y))))).mul(smoothstep(90, 50, dist)));
       return p;
@@ -93,7 +94,7 @@ export class Ocean {
     return Fn(() => {
       const P = positionWorld.toVar(), X = vX0.toVar(), toC = cameraPosition.sub(P).toVar(), dist = length(toC).toVar(), V = toC.div(dist).toVar();
       // --- cut the water out of the hulls, and find the distance to them for bow foam and contact shade
-      const hullD = float(1e3).toVar(), hullSpd = float(0).toVar();
+      const hullD = float(1e3).toVar(), hullSpd = float(0).toVar(), hullT = float(0).toVar();
       Loop(HULLS, ({ i }) => {
         const a = U.hullA.element(i).toVar(), b = U.hullB.element(i).toVar(), c = U.hullC.element(i).toVar(), d = P.xz.sub(a.xy).toVar();
         If(dot(d, d).lessThan(b.x.mul(b.x).mul(2.0)), () => {
@@ -101,7 +102,7 @@ export class Ocean {
           const w = select(t.greaterThan(0), pow(max(float(1).sub(pow(max(t, 1e-3), 2.4)), 0), 0.78), float(1).sub(b.z.mul(pow(max(t.negate(), 1e-3), 2.6)))).mul(b.y).toVar();
           const side = abs(lx).sub(w).toVar(), end = abs(lz).sub(b.x), sd = max(side, end).toVar(), deck = c.x.add(c.y.mul(lx)).add(c.z.mul(lz)).add(t.mul(t).mul(c.w));
           If(sd.lessThan(-0.10).and(P.y.greaterThan(deck.sub(0.55))), () => { Discard(); });
-          If(sd.lessThan(hullD), () => { hullD.assign(sd); hullSpd.assign(b.w); });
+          If(sd.lessThan(hullD), () => { hullD.assign(sd); hullSpd.assign(b.w); hullT.assign(t); });
         });
       });
       // --- slope of the surface from every wave source
@@ -112,7 +113,7 @@ export class Ocean {
       Loop(ROGUES, ({ i }) => { If(U.rogueP.element(i).x.greaterThan(0.01), () => { const r = this._rogueH(i, P.xz); sl.addAssign(r.dir.mul(r.ds)); crest.assign(max(crest, smoothstep(-0.22, 0.10, r.s.div(r.w)).mul(smoothstep(0.62, 0.16, r.s.div(r.w))).mul(min(r.h.mul(0.115), 0.93)))); }); });
       Loop(WHIRLS, ({ i }) => { const v = U.whirl.element(i).toVar(); If(v.w.greaterThan(0.01), () => {
         const r = P.xz.sub(v.xy).div(v.z).toVar(), rr = dot(r, r).toVar(), g = v.w.mul(5.2).mul(exp(rr.mul(-2.6))).add(v.w.mul(0.49).mul(exp(rr.mul(-0.7)))).div(v.z); sl.addAssign(r.mul(g));
-        const an = atan(r.y, r.x), rl = sqrt(rr).toVar(), arms = sin(an.mul(4).add(rl.mul(9)).sub(U.time.mul(3.4))).mul(0.5).add(0.5), k = min(v.w.mul(0.25), 1); spin.assign(max(spin, pow(arms, 1.5).mul(0.9).mul(smoothstep(1.7, 0.5, rl)).add(exp(rl.sub(0.62).mul(5).pow(2).negate()).mul(0.45)).mul(smoothstep(0.10, 0.3, rl)).mul(k))); sl.addAssign(vec2(r.y.negate(), r.x).mul(arms.mul(0.30).mul(smoothstep(1.6, 0.4, rl)))); }); });
+        const an = atan(r.y, r.x), rl = sqrt(rr).toVar(), arms = sin(an.mul(4).add(rl.mul(9)).sub(U.time.mul(3.4))).mul(0.5).add(0.5), k = min(v.w.mul(0.25), 1); spin.assign(max(spin, pow(arms, 1.5).mul(0.9).mul(smoothstep(1.7, 0.5, rl)).add(exp(sq(rl.sub(0.62).mul(5)).negate()).mul(0.45)).mul(smoothstep(0.10, 0.3, rl)).mul(k))); sl.addAssign(vec2(r.y.negate(), r.x).mul(arms.mul(0.30).mul(smoothstep(1.6, 0.4, rl)))); }); });
       const wu = P.xz.sub(U.wakeO).div(this.WD).add(0.5).toVar(), inW = smoothstep(104, 88, max(abs(P.x.sub(U.wakeO.x)), abs(P.z.sub(U.wakeO.y)))).toVar(), e = 1 / this.WS;
       const wk = this.wake.sample(wu).level(0).toVar(), wx = this.wake.sample(wu.add(vec2(e, 0))).level(0).r, wz = this.wake.sample(wu.add(vec2(0, e))).level(0).r;
       sl.addAssign(vec2(wx.sub(wk.r), wz.sub(wk.r)).mul(this.WS / this.WD).mul(inW));
@@ -155,7 +156,7 @@ export class Ocean {
       const w0 = maps[0].disp.sample(X.div(SIZES[0])).a, w1 = maps[1].disp.sample(X.div(SIZES[1])).a, w2 = maps[2].disp.sample(X.div(SIZES[2])).a;
       const cov = saturate(w0.mul(1.05).add(w1.mul(0.62)).add(w2.mul(0.16)).mul(U.foamAmt)).toVar();
       const shore = smoothstep(13, 0, isl).mul(sin(isl.mul(0.62).sub(U.time.mul(0.85)).add(wob.mul(7))).mul(0.5).add(0.55)).add(smoothstep(3.2, 0.2, isl)).mul(0.9);
-      const hullF = smoothstep(float(0.55).add(hullSpd.mul(0.11)), 0.0, hullD).mul(hullSpd.mul(0.06).add(0.42)).toVar();
+      const bowK = smoothstep(-0.1, 0.9, hullT), hullF = smoothstep(float(0.35).add(hullSpd.mul(mix(0.028, 0.10, bowK))), 0.0, hullD).mul(hullSpd.mul(mix(0.018, 0.062, bowK)).add(0.34)).toVar();
       cov.assign(max(max(cov, foamWake), max(saturate(shore), max(hullF, max(saturate(crest), saturate(spin)))))); cov.mulAssign(float(1).sub(oilA.mul(0.8)));
       const fuv = X.add(sl.mul(0.25)).toVar(), pa = texture(this.foamTex, fuv.mul(1 / 7.3)).toVar(), pb = texture(this.foamTex, fuv.mul(1 / 23.7).add(vec2(U.time.mul(0.004), 0.3))).toVar();
       const lace = mix(pa.r.mul(0.62).add(pb.r.mul(0.46)), 0.5, smoothstep(60, 420, dist)).toVar(), th = float(1.02).sub(cov.mul(1.02));
@@ -167,7 +168,7 @@ export class Ocean {
       const irid = vec3(sin(P.x.mul(0.23).add(P.z.mul(0.31)).add(wob.mul(26))).mul(0.5).add(0.5), sin(P.x.mul(0.19).sub(P.z.mul(0.27)).add(wob.mul(31)).add(2)).mul(0.5).add(0.5), sin(P.z.mul(0.21).add(wob.mul(29)).add(4)).mul(0.5).add(0.5));
       col.assign(mix(col, refl.mul(Fr.mul(1.4).add(0.05)).add(irid.mul(amb).mul(0.10)).add(vec3(0.004, 0.0035, 0.003)), oilA.mul(0.9)));
       If(burn.greaterThan(0.01), () => { const f1 = texture(this.foamTex, P.xz.mul(0.045).add(vec2(U.time.mul(0.05), U.time.mul(-0.11)))).b, f2 = texture(this.foamTex, P.xz.mul(0.13).add(vec2(U.time.mul(-0.16), U.time.mul(0.09)))).b, fl = smoothstep(0.42, 0.78, f1.mul(0.6).add(f2.mul(0.5))).mul(burn); col.addAssign(mix(vec3(3.4, 0.55, 0.05), vec3(11, 4.6, 0.8), fl).mul(fl)); });
-      const lp = U.lamp.xyz.sub(P).toVar(), ld = length(lp).toVar(), lh = normalize(lp.div(ld).add(V)), lsp = pow(max(dot(N, lh), 0), 90).mul(7).add(foam.mul(0.35)).add(0.012);
+      const lp = U.lamp.xyz.sub(P).toVar(), ld = length(lp).toVar(), lh = normalize(lp.div(ld).add(V)), lsp = pow(max(dot(N, lh), 0), 60).mul(2.2).add(foam.mul(0.35)).add(0.012);
       col.addAssign(U.lampCol.mul(lsp).mul(U.lamp.w).div(ld.mul(ld).mul(0.02).add(1)));
       col.assign(mix(col, foamLit, foam));
       col.mulAssign(mix(1.0, smoothstep(-0.2, 2.2, hullD).mul(0.55).add(0.45), step01(hullD)));

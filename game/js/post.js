@@ -1,7 +1,8 @@
 // Final image: bloom, sun shafts, rain on the lens, film grade.
 import * as THREE from '../vendor/three-webgpu-r188.js';
+import { pow, finite } from './tslx.js';
 import { hash12 } from './sky.js';
-const { Fn, If, Loop, float, vec2, vec3, vec4, uniform, uv, pass, texture, mix, max, min, pow, exp, sin, cos, dot, length, smoothstep, saturate, fract, floor, screenCoordinate, screenSize, renderOutput, convertToTexture, step } = THREE.TSL;
+const { Fn, If, Loop, float, vec2, vec3, vec4, uniform, uv, pass, texture, mix, max, min, exp, sin, cos, dot, length, smoothstep, saturate, fract, floor, screenCoordinate, screenSize, renderOutput, convertToTexture, step } = THREE.TSL;
 
 export class Post {
   constructor(renderer, scene, camera, q, sky) {
@@ -9,7 +10,7 @@ export class Post {
     const sp = this.pass = pass(scene, camera, { samples: q.msaa, type: THREE.HalfFloatType }), src = sp.getTextureNode();
     if (q.scale) sp.setResolutionScale(1);
     const rp = this.rp = new THREE.RenderPipeline(renderer); rp.outputColorTransform = false;
-    const bl = q.bloom ? THREE.bloom(min(src.mul(U.exp), vec3(9)), 0.32, 0.55, 1.25) : null, blT = bl ? bl.getTextureNode() : null;
+    const bl = q.bloom ? THREE.bloom(Fn(() => finite(vec4(min(src.rgb.mul(U.exp), vec3(9)), 1)))(), 0.32, 0.55, 1.25) : null, blT = bl ? bl.getTextureNode() : null;
     const dropsOn = q.level > 0;
     const image = Fn(() => {
       const p = uv().toVar(), off = vec2(0).toVar(), dropLight = float(0).toVar();
@@ -21,7 +22,7 @@ export class Post {
           const d = length(f.mul(vec2(1, 0.8))).toVar(), k = smoothstep(max(rad, 0.004), max(rad, 0.004).mul(0.35), d).mul(on).mul(step(0.006, rad)).toVar(); off.subAssign(f.mul(k).mul(0.85 / n * 2.2)); dropLight.addAssign(k.mul(smoothstep(0.0, 1.0, f.y.negate().div(rad.add(0.001)))).mul(0.05));
         }
       });
-      const q2 = p.add(off).toVar(), c = src.sample(q2).rgb.mul(U.exp).toVar();
+      const q2 = p.add(off).toVar(), c = finite(src.sample(q2)).rgb.mul(U.exp).toVar();
       if (blT) {
         c.addAssign(blT.sample(q2).rgb.mul(0.8));
         if (q.level > 0) If(U.sun.z.greaterThan(0.001), () => { const a = vec3(0).toVar(), dv = U.sun.xy.sub(q2).toVar(); Loop(10, ({ i }) => { const t = float(i).add(hash12(screenCoordinate.xy)).div(10); a.addAssign(blT.sample(q2.add(dv.mul(t.mul(0.92)))).rgb.mul(exp(t.mul(-1.6)))); }); c.addAssign(a.mul(U.sun.z).mul(0.030)); });

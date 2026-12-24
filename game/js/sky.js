@@ -2,9 +2,10 @@
 // The panorama refreshes a few rows per frame and cross-fades, so good clouds stay cheap on phones.
 // The same panorama lights the ship, colours the haze and is what the water reflects.
 import * as THREE from '../vendor/three-webgpu-r188.js';
+import { pow, sqrt, acos, asin, sq, finite } from './tslx.js';
 import { cloudVolume, detailTexture } from './noise-tex.js';
 import { TAU, clamp, lerp } from './util.js';
-const { Fn, If, Loop, Break, float, vec2, vec3, vec4, uniform, texture, texture3D, screenCoordinate, positionWorld, cameraPosition, mix, max, min, abs, pow, exp, sqrt, sin, cos, atan, asin, acos, dot, normalize, saturate, smoothstep, fract, length, clamp: tclamp, floor, varying, cameraProjectionMatrix, cameraViewMatrix, positionLocal, select, step } = THREE.TSL;
+const { Fn, If, Loop, Break, float, vec2, vec3, vec4, uniform, texture, texture3D, screenCoordinate, positionWorld, cameraPosition, mix, max, min, abs, exp, sin, cos, atan, dot, normalize, saturate, smoothstep, fract, length, clamp: tclamp, floor, varying, cameraProjectionMatrix, cameraViewMatrix, positionLocal, select, step } = THREE.TSL;
 
 const RE = 6360e3, RA = 6420e3, HR = 8000, HM = 1200, BR = [5.8e-6, 13.5e-6, 33.1e-6], BM = 2.1e-5, SUN_E = 20;
 
@@ -111,7 +112,7 @@ export class Sky {
       const cur = smoothstep(0.42, 0.78, nz.x.mul(0.6).add(nz.y.mul(0.5))).mul(nz2.b.mul(0.7).add(0.45)).mul(smoothstep(0.42, 0.08, uv.y)).mul(U.rain).toVar();
       col.assign(mix(col, U.amb.mul(vec3(0.34, 0.37, 0.40)).mul(U.tint), saturate(cur.mul(0.75))));
       const hz = smoothstep(0.2, 0.0, uv.y).mul(U.rain).mul(0.7); col.assign(mix(col, U.amb.mul(vec3(0.60, 0.65, 0.68)).mul(U.tint), hz)); T.mulAssign(float(1).sub(hz)).mulAssign(float(1).sub(saturate(cur)));
-      return vec4(min(col, vec3(60)), T);
+      return finite(vec4(min(col, vec3(60)), T), 0.05);
     })();
   }
 
@@ -131,7 +132,7 @@ export class Sky {
       const sp = d.mul(210).toVar(), cell = floor(sp), rnd = fract(sin(dot(cell, vec3(12.99, 78.23, 37.72))).mul(43758.5453)).toVar(), q = length(fract(sp).sub(0.5));
       col.addAssign(vec3(0.9, 0.95, 1).mul(step(0.9925, rnd)).mul(smoothstep(0.32, 0.0, q)).mul(this.uStars).mul(clear).mul(sin(this.uTime.mul(2.5).add(rnd.mul(900))).mul(0.3).add(0.7)).mul(1.3));
       // rainbow opposite the sun
-      const ra = acos(tclamp(mu.negate(), -1, 1)).mul(57.2958).toVar(), band = (c, wd) => exp(ra.sub(c).div(wd).pow(2).negate());
+      const ra = acos(tclamp(mu.negate(), -1, 1)).mul(57.2958).toVar(), band = (c, wd) => exp(sq(ra.sub(c).div(wd)).negate());
       col.addAssign(vec3(band(42.4, 0.7), band(41.5, 0.7), band(40.6, 0.7)).add(vec3(band(50.6, 1.1), band(51.8, 1.1), band(53.0, 1.1)).mul(0.28)).mul(this.uRainbow).mul(smoothstep(0.0, 0.08, d.y)).mul(0.36));
       col.mulAssign(float(1).sub(smoothstep(42, 50, ra).mul(float(1).sub(smoothstep(50, 53, ra))).mul(this.uRainbow).mul(0.10)));
       // lightning lights the cloud bellies from inside

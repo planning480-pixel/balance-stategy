@@ -1,10 +1,11 @@
 // Procedural sailing ships: lofted plank hull, decks, guns, rigging, wind-filled sails.
 // Local axes: +z bow, +y up, y = 0 waterline, +x port side.
 import * as THREE from '../vendor/three-webgpu-r188.js';
+import { pow } from './tslx.js';
 import { Kit, sheet, mat } from './geo.js';
 import { beamAt } from './ocean.js';
 import { lerp, smooth, clamp, TAU, rng } from './util.js';
-const { Fn, float, vec2, vec3, vec4, uniform, texture, attribute, uv, positionLocal, positionWorld, normalLocal, normalWorld, cameraPosition, mix, max, sin, cos, pow, dot, normalize, saturate, smoothstep, transformNormalToView, userData, vertexColor, normalMap, faceDirection, varying, length, abs, floor, select } = THREE.TSL;
+const { clamp: tclamp, Fn, float, vec2, vec3, vec4, uniform, texture, attribute, uv, positionLocal, positionWorld, normalLocal, normalWorld, cameraPosition, mix, max, sin, cos, dot, normalize, saturate, smoothstep, transformNormalToView, userData, vertexColor, normalMap, faceDirection, varying, length, abs, floor, select } = THREE.TSL;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 const TEAK = 0xb07a45, DARK = 0x5a3b22, NAVY = 0x16407f, WHITE = 0xf1ece0, GOLD = 0xe0b04a, KEEL = 0x5d2a20, ROPE = 0x7d6a4c;
@@ -59,7 +60,8 @@ export function buildShip(c, mats) {
   { const pts = []; for (let i = 0; i <= 20; i++) { const y = lerp(keelY(1) - 0.2, topY(1) + 0.5, i / 20), p = pt(1, 1, y); pts.push(V(0, y, p.z + 0.08)); } K.sweep('wood', pts, 0.24, 0.36, DARK); }
   // --- transom with stern windows
   {
-    const t = -1, k = keelY(t), top = topY(t), n = 14; K.add('hull', sheet(12, n, (u, v) => { const y = lerp(k, top, v), a = pt(1, t, y), x = lerp(a.x, -a.x, u); return [V(x, y, a.z - 0.10 * (1 - (2 * u - 1) ** 2)), x / 6, y / 1.76, y < deckY(t) - 0.2 ? wood(P.hull, 0.8) : new THREE.Color(P.band)]; }));
+    const t = -1, k = keelY(t), top = topY(t), n = 14; K.add('hull', sheet(12, n, (u, v) => { const y = lerp(k, top, v), a = pt(1, t, y), x = lerp(a.x, -a.x, u); return [V(x, y, a.z - 0.10 * (1 - (2 * u - 1) ** 2)), x / 6, y / 1.76, y < deckY(t) - 0.2 ? wood(P.hull, 0.8) : new THREE.Color(P.band)]; }, { flip: true }));
+    K.add('hull', sheet(8, 3, (u, v) => { const y = lerp(deckY(t) + raise(t) - 0.05, top, v), a = pt(1, t, y), x = lerp(a.x - 0.13, 0.13 - a.x, u); return [V(x, y, a.z + 0.13), x / 6, y / 1.76, wood(P.dark ? 0x3a2b22 : 0xc79a66, 0.9)]; }));
     const wy = deckY(t) + raise(t) * 0.46, zz = pt(1, t, wy).z, half = pt(1, t, wy).x, nW = Math.max(3, Math.round(half * 1.6)); for (let i = 0; i < nW; i++) { const x = lerp(-half * 0.74, half * 0.74, nW > 1 ? i / (nW - 1) : 0.5); K.box('trim', 0.62, 0.86, 0.1, x, wy, zz - 0.13, P.trim); K.box('glass', 0.48, 0.70, 0.06, x, wy, zz - 0.18, P.dark ? 0x7a2a12 : 0xffc36a); K.box('trim', 0.04, 0.70, 0.05, x, wy, zz - 0.22, P.trim); K.box('trim', 0.48, 0.04, 0.05, x, wy, zz - 0.22, P.trim); }
     for (const yy of [deckY(t) + 0.08, deckY(t) + raise(t) * 0.9, top]) { const p = pt(1, t, yy); K.box('trim', p.x * 2 + 0.16, 0.11, 0.16, 0, yy, p.z - 0.12, P.trim); }
     // rudder
@@ -172,6 +174,8 @@ export function shipMaterials(tex, sea) {
   const woody = (r, bump, kC = 1) => { const m = std({}); const s = T(wood.map); m.colorNode = s.rgb.mul(kC).mul(mix(1, 0.62, wetK)); m.roughnessNode = mix(float(r).add(s.r.oneMinus().mul(0.25)), 0.16, wetK.mul(0.85)); m.normalNode = normalMap(T(wood.nor), vec2(bump)); m.metalnessNode = float(0); return m; };
   const hull = woody(0.62, 0.9, 1.05), deck = woody(0.70, 1.0, 1.05), wd = woody(0.6, 0.5, 1.05);
   const trim = std({ roughness: 0.36, metalness: 0.55 }), metal = std({ roughness: 0.42, metalness: 0.75 }), rope = std({ roughness: 0.95 });
+  // rigging is thinner than a pixel at sailing distance: widen it to about one pixel so it stays a line instead of breaking into crawling dots
+  rope.positionNode = positionLocal.add(normalLocal.mul(tclamp(length(cameraPosition.sub(positionWorld)).mul(sea.uPx).mul(0.6).sub(0.02), 0, 0.045)));
   const glass = std({ roughness: 0.12 }); glass.emissiveNode = vertexColor().rgb.mul(sea.uGlow);
   const sail = std({ side: THREE.DoubleSide, roughness: 0.86 });
   const set = userData('set', 'float'), fill = userData('fill', 'float'), rag = userData('rag', 'float');

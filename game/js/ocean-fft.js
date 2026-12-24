@@ -1,8 +1,9 @@
 // GPU inverse FFT of three wave cascades. Written as TSL passes so the same code runs on WebGPU and on the WebGL2 fallback.
 import * as THREE from '../vendor/three-webgpu-r188.js';
+import { sqrt, finite } from './tslx.js';
 import { SIZES, CHOP, G } from './spectrum.js';
 import { TAU } from './util.js';
-const { Fn, vec2, vec4, ivec2, float, int, uniform, texture, textureLoad, screenCoordinate, outputStruct, mix, cos, sin, sqrt, max, min, length, floor, mod, select, saturate, exp } = THREE.TSL;
+const { Fn, vec2, vec4, ivec2, float, int, uniform, texture, textureLoad, screenCoordinate, outputStruct, mix, cos, sin, max, min, length, floor, mod, select, saturate, exp } = THREE.TSL;
 
 const cmul = (a, b) => vec2(a.x.mul(b.x).sub(a.y.mul(b.y)), a.x.mul(b.y).add(a.y.mul(b.x)));
 const muli = (a) => vec2(a.y.negate(), a.x);     // i * a
@@ -65,11 +66,11 @@ export class OceanFFT {
         const bias = [0.80, 0.77, 0.70][c], gain = [4.2, 3.6, 2.0][c];
         const fresh = saturate(float(bias).sub(J).mul(gain).mul(this.uFoam)), life = [0.22, 0.55, 1.4][c];
         const f = max(old.mul(exp(this.uDt.mul(-life))).sub(this.uDt.mul(0.02)), fresh);
-        return vec4(a.x.mul(lam), a.y, a.z.mul(lam), saturate(f));
+        return finite(vec4(a.x.mul(lam), a.y, a.z.mul(lam), saturate(f)));
       })();
       const der = Fn(() => {
         const p = ivec2(screenCoordinate.xy), b = textureLoad(f1, ivec2(p.x.add(c * N), p.y));
-        return vec4(b.x, b.y, b.z.mul(lam), b.w.mul(lam));
+        return finite(vec4(b.x, b.y, b.z.mul(lam), b.w.mul(lam)));
       })();
       const q = quad(outputStruct(disp, der), out[0]); q.pp = { out, prev };
       this.maps.push({ disp: texture(out[0].textures[0]), der: texture(out[0].textures[1]), out });

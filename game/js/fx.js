@@ -1,9 +1,10 @@
 // Rain, spray, smoke, fire, lightning, waterspouts, loot beacons, gun arcs.
 import * as THREE from '../vendor/three-webgpu-r188.js';
+import { pow } from './tslx.js';
 import { spriteAtlas } from './noise-tex.js';
 import { sheet } from './geo.js';
 import { rng, clamp, lerp, TAU } from './util.js';
-const { Fn, If, float, vec2, vec3, vec4, uniform, texture, attribute, uv, positionLocal, cameraPosition, cameraViewMatrix, cameraProjectionMatrix, mix, max, min, sin, cos, exp, abs, pow, mod, fract, floor, normalize, cross, dot, length, smoothstep, saturate, varying, instanceIndex, select, positionWorld, atan } = THREE.TSL;
+const { Fn, If, float, vec2, vec3, vec4, uniform, texture, attribute, uv, positionLocal, cameraPosition, cameraViewMatrix, cameraProjectionMatrix, mix, max, min, sin, cos, exp, abs, mod, fract, floor, normalize, cross, dot, length, smoothstep, saturate, varying, instanceIndex, select, positionWorld, atan } = THREE.TSL;
 const R = rng(1234);
 
 export class FX {
@@ -83,7 +84,7 @@ export class FX {
   _beacons(N) {
     const g = new THREE.InstancedBufferGeometry(), b = new THREE.PlaneGeometry(1, 1); g.index = b.index; g.attributes.position = b.attributes.position; g.attributes.uv = b.attributes.uv; g.instanceCount = 0; const p = this.bcP = new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4), c = this.bcC = new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4); p.setUsage(THREE.DynamicDrawUsage); c.setUsage(THREE.DynamicDrawUsage); g.setAttribute('iP', p); g.setAttribute('iC', c);
     const m = new THREE.NodeMaterial(); m.fog = false; m.transparent = true; m.depthWrite = false; m.blending = THREE.AdditiveBlending; m.side = THREE.DoubleSide; const iP = attribute('iP', 'vec4'), vC = varying(vec4(0), 'vBc'); m.vertexNode = Fn(() => { const w = iP.xyz.toVar(), to = cameraPosition.sub(w).toVar(), s = normalize(vec3(to.z, 0, to.x.negate())), d = length(to), wd = max(float(0.55), d.mul(0.0055)).mul(iP.w); w.addAssign(s.mul(positionLocal.x.mul(wd).mul(2))); w.y.addAssign(positionLocal.y.add(0.5).mul(float(11).add(d.mul(0.03))).add(0.4)); vC.assign(attribute('iC', 'vec4')); return cameraProjectionMatrix.mul(cameraViewMatrix.mul(vec4(w, 1))); })();
-    m.fragmentNode = Fn(() => { const e = uv(), a = exp(abs(e.x.sub(0.5)).mul(-11)).mul(pow(max(float(1).sub(e.y), 0), 1.6)).mul(smoothstep(0, 0.05, e.y)); return vec4(vC.rgb.mul(a).mul(vC.w).mul(sin(this.time.mul(3)).mul(0.15).add(0.85)), 1); })(); const o = this.bc = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 58; this.scene.add(o); this.bcN = N; this.bcn = 0;
+    m.fragmentNode = Fn(() => { const e = uv(), a = exp(abs(e.x.sub(0.5)).mul(-11)).mul(pow(float(1).sub(e.y), 1.6)).mul(smoothstep(0, 0.05, e.y)); return vec4(vC.rgb.mul(a).mul(vC.w).mul(sin(this.time.mul(3)).mul(0.15).add(0.85)), 1); })(); const o = this.bc = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = 58; this.scene.add(o); this.bcN = N; this.bcn = 0;
   }
   beacon(x, y, z, c, k = 1) { const i = this.bcn; if (i >= this.bcN) return; this.bcP.array.set([x, y, z, 1], i * 4); this.bcC.array.set([c[0], c[1], c[2], k], i * 4); this.bcn++; }
 
@@ -94,7 +95,7 @@ export class FX {
   update(dt, cam, W) {
     this.time.value += dt; this.rain.value = W.rain * (this.rainMax ?? 1); this.windV.value.set(W.wx, 0, W.wz); this.rm.visible = W.rain > 0.01; if (this.touched) { for (const k in this.a) this.a[k].needsUpdate = true; this.touched = false; }
     this.bc.geometry.instanceCount = this.bcn; this.bc.visible = this.bcn > 0; if (this.bcn) { this.bcP.needsUpdate = this.bcC.needsUpdate = true; } this.bcn = 0;
-    this.bt += dt; const f = this.bt < 0.34 ? (this.bt < 0.07 ? 1 : this.bt < 0.11 ? 0.25 : this.bt < 0.17 ? 0.9 : Math.max(0, 1 - (this.bt - 0.17) / 0.17) * 0.7) : 0; this.boltI.value = f * 60 * (this.bp ?? 1); if (!f) this.bolts.forEach((b) => (b.visible = false));
-    if (this.fl) { const q = this.fl; q.t += dt; const e = q.t < 0.05 ? 1 : q.t < 0.1 ? 0.35 : q.t < 0.18 ? 0.95 : Math.exp(-(q.t - 0.18) * 7); this.sky.uFlash.value.z = q.p * e * (W.flashGain ?? 1); if (q.t > 1.2) { this.fl = null; this.sky.uFlash.value.z = 0; } }
+    this.bt += dt; const f = this.bt < 0.34 ? (this.bt < 0.12 ? 1 : Math.max(0, 1 - (this.bt - 0.12) / 0.22)) : 0; this.boltI.value = f * 60 * (this.bp ?? 1); if (!f) this.bolts.forEach((b) => (b.visible = false));
+    if (this.fl) { const q = this.fl; q.t += dt; const e = 0.62 * (q.t < 0.08 ? q.t / 0.08 : Math.exp(-(q.t - 0.08) * 4.5)); this.sky.uFlash.value.z = q.p * e * (W.flashGain ?? 1); if (q.t > 1.2) { this.fl = null; this.sky.uFlash.value.z = 0; } }
   }
 }

@@ -38,6 +38,7 @@ export class GameAudio {
   setMusic(v) { this.music = v; if (this.c) this.mus.gain.setTargetAtTime(v * MUS, this.c.currentTime, 0.1); }
   mute(v = !this.muted) { this.muted = v; this._level(); return v; }
   pause(on) { this.held = on; if (!this.c) return; const T = this.c.currentTime; this.sfx.gain.setTargetAtTime(on ? 0 : FX, T, 0.08); this.veil.frequency.setTargetAtTime(on ? 620 : 19000, T, on ? 0.12 : 0.25); } // the score drops behind a wall while the game waits
+  hush(on) { if (!this.c) return; const T = this.c.currentTime; this.sfx.gain.setTargetAtTime(on ? FX * 0.35 : FX, T, 0.15); this.veil.frequency.setTargetAtTime(on ? 1500 : 19000, T, on ? 0.15 : 0.3); } // the world steps back while the captain thinks
   hide(h) { if (this.c) (h ? this.c.suspend?.() : this.c.resume?.())?.catch?.(() => {}); }
   duck(k = 0.6, d = 0.35) { const g = this.duckG?.gain; if (!g) return; const T = this.c.currentTime; if (T < (this.duckT ?? 0)) return; this.duckT = T + 0.12; g.cancelScheduledValues(T); g.setTargetAtTime(k, T, 0.015); g.setTargetAtTime(1, T + 0.08, d); }
 
