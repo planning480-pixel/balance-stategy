@@ -90,6 +90,39 @@ def page(name):
         script += '\n<script src="/vdo-play.js" defer></script>'
     if name == 'Main.dc.html':
         script += '\n<script src="/balance-scene.js"></script>'
+    # NAVA BALANCE, the ship game (/game): Vercel only, so it is added here and not in the design files
+    ship = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex: 0 0 auto"><path d="M3 16h18l-3 5H6zM11 14V3l-7 9zM13 14V2l7 11z" fill="currentColor"/></svg>'
+    if name == 'Main.dc.html':
+        m = re.search(r'<a class="ghost" href="[^"]+" [^>]*>ดาวน์โหลดสไลด์ \(PDF\)</a>', body)
+        assert m
+        body = body.replace(m[0], m[0] + '\n<a class="btn" href="/game" target="_blank" rel="noopener" aria-label="ทดลองเล่นเกม NAVA BALANCE เปิดในแท็บใหม่" style="display: inline-flex; align-items: center; gap: 9px; background: #ffd278; color: #123069; text-decoration: none; font-weight: 700; font-size: 17px; padding: 15px 26px; border-radius: 999px">' + ship + 'ทดลองเล่นเกม</a>')
+        m = re.search(r'<div (style="[^"]*">\s*<a class="btn" [^>]*>ดูสไลด์ท่านอธิบดี)', body)
+        assert m
+        body = body.replace(m[0], '<div class="dgb" ' + m[1])
+    if name == 'DG.dc.html':
+        end = 'และเพิ่มผลิตภาพ</p>\n</div>\n'
+        assert body.count(end) == 1
+        pics = ''.join(f'<img src="/assets/game/storm-{i}.webp" alt="" loading="lazy" style="animation-delay: {(i - 1) * 5}s">' for i in range(1, 5))
+        body = body.replace(end, end + '''<style>
+.nb { position: relative; display: block; overflow: hidden; border-radius: 16px; min-height: 430px; background: #0d2554; color: #ffffff; text-decoration: none }
+.nb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; opacity: 0; animation: nb 20s linear infinite }
+.nb img:first-of-type { opacity: 1 }
+@keyframes nb { 0%, 100% { opacity: 0; transform: scale(1.02) } 5%, 25% { opacity: 1 } 31% { opacity: 0; transform: scale(1.09) } }
+.nb i { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,26,60,.92) 0%, rgba(9,26,60,.74) 36%, rgba(9,26,60,0) 70%) }
+.nb > span { position: relative; box-sizing: border-box; min-height: 430px; max-width: 560px; padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px }
+.nb b.go { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; margin-top: 6px; background: #ffd278; color: #123069; font-size: 18px; padding: 15px 28px; border-radius: 999px; transition: background .2s }
+.nb:hover b.go { background: #ffffff }
+.nb:focus-visible { outline: 3px solid #1e5ac6; outline-offset: 4px }
+@media (max-width: 700px) { .nb i { background: linear-gradient(0deg, rgb(9,26,60) 0%, rgb(9,26,60) 40%, rgba(9,26,60,.72) 56%, rgba(9,26,60,0) 86%) } .nb > span { min-height: 560px; padding: 28px 24px; justify-content: flex-end } .nb img { height: 62% } }
+@media (prefers-reduced-motion: reduce) { .nb img { animation: none } }
+</style>
+<a class="nb" id="game" href="/game" target="_blank" rel="noopener">''' + pics + '''<i></i><span>
+<b style="font-family: Kanit, sans-serif; font-size: clamp(28px, 3vw, 40px); line-height: 1.2">นาวาสมดุล<br>ฝ่าพายุ 4 ลูก</b>
+<span style="font-size: 17px; line-height: 1.65">ลองเป็นกัปตัน พาทุกคนบนเรือฝ่าพายุ 4 ลูกจากบทบรรยายนี้ สั่งลูกเรือ 5 ฝ่ายตาม BALANCE และรักษาสมดุลเศรษฐกิจ สังคม และสิ่งแวดล้อมให้ถึงฝั่ง</span>
+<b class="go">''' + ship + '''ทดลองเล่นเกม</b>
+<span style="font-size: 14px; line-height: 1.55; color: #d5deea">เกม 3 มิติ NAVA BALANCE เปิดในแท็บใหม่ เล่นได้ทั้งคอมพิวเตอร์และมือถือ เหรียญและคะแนนเป็นตัวเลขสมมติ</span>
+</span></a>
+''')
     if name == 'DG.dc.html':
         script += '\n<script src="/dg-cartoon.js" defer></script>'
     if name == 'Why.dc.html':
@@ -131,6 +164,8 @@ document.querySelectorAll('a[data-ytlink]').forEach(function (a) { a.target = '_
 </body>
 </html>
 '''
+    if name == 'Main.dc.html':   # three buttons on the DG slide: one row on computers, compact on phones
+        html = html.replace('</head>', '<style>@media(min-width:1100px){.dgb{gap:8px!important;flex-wrap:nowrap!important}.dgb a{font-size:16px!important;padding:14px 15px!important;white-space:nowrap}}@media(max-width:700px){.dgb{gap:8px!important}.dgb a{font-size:15px!important;padding:11px 13px!important}}@media(max-width:700px) and (max-height:760px){.fade:has(.dgb) h2{font-size:29px!important}}</style>\n</head>', 1)
     if name == 'Why.dc.html':   # the game places its card and labels with transforms, so the reduced-motion reset must not touch it
         rule = '*{transition:none!important;transform:none!important'
         assert rule in html

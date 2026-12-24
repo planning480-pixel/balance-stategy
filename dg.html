@@ -100,6 +100,25 @@ a{color:#1e5ac6}a:hover{color:#123069}
 </div>
 <p style="font-size: 15px; color: #d5deea">ทางรอด: รักษาวินัยการคลัง ปฏิรูปและช่วยผู้มีรายได้น้อยกับ SMEs และเพิ่มผลิตภาพ</p>
 </div>
+<style>
+.nb { position: relative; display: block; overflow: hidden; border-radius: 16px; min-height: 430px; background: #0d2554; color: #ffffff; text-decoration: none }
+.nb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; opacity: 0; animation: nb 20s linear infinite }
+.nb img:first-of-type { opacity: 1 }
+@keyframes nb { 0%, 100% { opacity: 0; transform: scale(1.02) } 5%, 25% { opacity: 1 } 31% { opacity: 0; transform: scale(1.09) } }
+.nb i { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9,26,60,.92) 0%, rgba(9,26,60,.74) 36%, rgba(9,26,60,0) 70%) }
+.nb > span { position: relative; box-sizing: border-box; min-height: 430px; max-width: 560px; padding: 40px 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px }
+.nb b.go { align-self: flex-start; display: inline-flex; align-items: center; gap: 9px; margin-top: 6px; background: #ffd278; color: #123069; font-size: 18px; padding: 15px 28px; border-radius: 999px; transition: background .2s }
+.nb:hover b.go { background: #ffffff }
+.nb:focus-visible { outline: 3px solid #1e5ac6; outline-offset: 4px }
+@media (max-width: 700px) { .nb i { background: linear-gradient(0deg, rgb(9,26,60) 0%, rgb(9,26,60) 40%, rgba(9,26,60,.72) 56%, rgba(9,26,60,0) 86%) } .nb > span { min-height: 560px; padding: 28px 24px; justify-content: flex-end } .nb img { height: 62% } }
+@media (prefers-reduced-motion: reduce) { .nb img { animation: none } }
+</style>
+<a class="nb" id="game" href="/game" target="_blank" rel="noopener"><img src="/assets/game/storm-1.webp" alt="" loading="lazy" style="animation-delay: 0s"><img src="/assets/game/storm-2.webp" alt="" loading="lazy" style="animation-delay: 5s"><img src="/assets/game/storm-3.webp" alt="" loading="lazy" style="animation-delay: 10s"><img src="/assets/game/storm-4.webp" alt="" loading="lazy" style="animation-delay: 15s"><i></i><span>
+<b style="font-family: Kanit, sans-serif; font-size: clamp(28px, 3vw, 40px); line-height: 1.2">นาวาสมดุล<br>ฝ่าพายุ 4 ลูก</b>
+<span style="font-size: 17px; line-height: 1.65">ลองเป็นกัปตัน พาทุกคนบนเรือฝ่าพายุ 4 ลูกจากบทบรรยายนี้ สั่งลูกเรือ 5 ฝ่ายตาม BALANCE และรักษาสมดุลเศรษฐกิจ สังคม และสิ่งแวดล้อมให้ถึงฝั่ง</span>
+<b class="go"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="flex: 0 0 auto"><path d="M3 16h18l-3 5H6zM11 14V3l-7 9zM13 14V2l7 11z" fill="currentColor"/></svg>ทดลองเล่นเกม</b>
+<span style="font-size: 14px; line-height: 1.55; color: #d5deea">เกม 3 มิติ NAVA BALANCE เปิดในแท็บใหม่ เล่นได้ทั้งคอมพิวเตอร์และมือถือ เหรียญและคะแนนเป็นตัวเลขสมมติ</span>
+</span></a>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
 <div style="flex: 1 1 520px; background: #ffffff; border-radius: 16px; padding: 28px 30px; display: flex; flex-direction: column; gap: 16px">
 <h3 style="font-size: 22px; line-height: 1.35; color: #123069">บทเรียนจากมาตรการ EV3 และ EV3.5</h3>

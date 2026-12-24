@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>NAVA BALANCE: Beyond the Storm</title>
+<meta name="description" content="นาวาสมดุล ฝ่าพายุ 4 ลูก เกมเรือ 3 มิติ จากแนวคิดไทยเปรียบเหมือนเรือลำเล็ก และแผนยุทธศาสตร์ BALANCE กรมสรรพสามิต">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/game/css/game.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="ฉากเกมล่องเรือสามมิติ"></canvas>
+
+<div id="load">
+  <svg viewBox="0 0 120 84" width="120" aria-hidden="true"><path d="M58 8v50M58 10c16 9 24 24 25 44H58zM54 18C40 27 33 39 31 54h23z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M18 60h84c-4 11-12 17-24 17H42c-12 0-20-6-24-17z" fill="#fff"/></svg>
+  <h1 class="logo" lang="en">NAVA <span>BALANCE</span><small>Beyond the Storm</small></h1><p id="loadT">กำลังเตรียมเรือ</p><div class="bar"><i id="loadB"></i></div>
+</div>
+
+<!-- title and ship choice -->
+<section id="menu" class="screen" hidden>
+  <header><h1 class="logo" lang="en">NAVA <span>BALANCE</span><small>Beyond the Storm</small></h1><p><b>นาวาสมดุล ฝ่าพายุ 4 ลูก</b><br>ไทยเปรียบเสมือนเรือลำเล็ก คุณคือกัปตันที่พาทุกคนถึงฝั่ง</p></header>
+  <div class="dock">
+    <div id="ships" role="radiogroup" aria-label="เลือกเรือ"></div>
+    <div id="shipInfo"></div>
+    <div class="row"><button id="bStart" class="cta">ออกเรือ</button><button id="bCont" class="ghost" hidden>เล่นต่อ</button><button id="bHow" class="ghost">วิธีเล่น</button><button id="bSet" class="ghost">ตั้งค่า</button></div>
+  </div>
+</section>
+
+<!-- heads-up display -->
+<div id="hud" hidden>
+  <div id="stat">
+    <div class="m" id="mHull"><b>ตัวเรือ</b><i><s></s></i><em></em></div>
+    <div class="m" id="mWater"><b>น้ำเข้าเรือ</b><i><s></s></i><em></em></div>
+    <div class="m" id="mMor"><b>กำลังใจ</b><i><s></s></i><em></em></div>
+    <div id="ppl"></div>
+  </div>
+  <div id="route"><div id="rTrack"></div><div id="rName"></div></div>
+  <div id="purse">
+    <div class="coin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#ffd278"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#a8741d" stroke-width="1.6"/></svg><span id="coin">0</span><small id="mult">×1.0</small></div>
+    <div id="bal"><div><b>เศรษฐกิจ</b><i><s></s></i></div><div><b>สังคม</b><i><s></s></i></div><div><b>สิ่งแวดล้อม</b><i><s></s></i></div></div>
+    <button id="bPause" aria-label="หยุดเกมชั่วคราว"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button>
+  </div>
+  <div id="marks"></div>
+  <div id="alert" role="status"></div>
+  <div id="feed"></div>
+  <div id="say"></div>
+  <div id="crew" aria-label="สั่งลูกเรือ"></div>
+  <div id="steer"><svg id="wheel" viewBox="-50 -50 100 100"><circle r="33" fill="none" stroke="#e0b04a" stroke-width="6"/><circle r="9" fill="#e0b04a"/><g stroke="#f4e3b8" stroke-width="4.5" stroke-linecap="round"><path d="M0-45V45M-45 0H45M-32-32 32 32M-32 32 32-32"/></g><circle r="4" fill="#123069"/></svg></div>
+  <div id="sail"><button id="sUp" aria-label="กางใบเพิ่ม"><svg viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></svg></button><div id="sLv"><i></i><i></i><i></i></div><button id="sDn" aria-label="ลดใบ"><svg viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></svg></button><span>ใบเรือ</span></div>
+  <div id="act">
+    <button id="bPatch" hidden><svg viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l9-9M12 4l8 8-3 3-8-8z"/></svg><span>อุดรูรั่ว</span><u></u></button>
+    <button id="bBrace"><svg viewBox="0 0 24 24"><path d="M3 16c3 0 3-3 6-3s3 3 6 3 3-3 6-3M4 9l8-5 8 5"/></svg><span>รับคลื่น</span></button>
+    <button id="bFire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>ยิง</span><u></u></button>
+  </div>
+  <div id="keys">A D เลี้ยว · W S ใบเรือ · Space ยิง · Shift รับคลื่น · F อุดรูรั่ว · 1–5 สั่งลูกเรือ · ลากเมาส์มองรอบ</div>
+</div>
+
+<div id="card"><small></small><h2></h2><p></p></div>
+<div id="hurt"></div><div id="veil"></div>
+
+<section id="panel" class="screen" hidden><div class="sheet" id="sheet"></div></section>
+<script type="module" src="/game/js/main.js"></script>
+</body>
+</html>
