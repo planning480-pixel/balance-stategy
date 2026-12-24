@@ -12,6 +12,7 @@ svg path,svg circle{vector-effect:none}
 .screen{position:fixed;inset:0;z-index:20;display:flex}
 .logo{white-space:nowrap}.logo span{color:var(--gold)}.logo small{display:block;font-size:.42em;font-weight:500;line-height:1.3;letter-spacing:.17em;text-transform:uppercase}#load .logo{text-align:center}#menu header p{margin-top:8px;text-wrap:balance}#menu header p b{font-weight:500;color:#fff}.grade .fin{font-weight:500;font-size:14px;line-height:1.3;color:var(--navy)}
 /* menu */
+#bMute{position:absolute;top:18px;right:calc(18px + var(--sr));width:48px;height:48px;border-radius:50%;padding:11px;background:var(--glass);border:1px solid var(--line);pointer-events:auto}#bMute svg{display:block;width:24px;height:24px}#bMute .x,#bMute[aria-pressed=true] .w{display:none}#bMute[aria-pressed=true] .x{display:inline}
 #menu{flex-direction:column;justify-content:space-between;padding:22px calc(26px + var(--sr)) calc(20px + var(--sb)) calc(26px + var(--sl));pointer-events:none;background:linear-gradient(180deg,rgba(7,20,48,.62),rgba(7,20,48,0) 34%,rgba(7,20,48,0) 58%,rgba(7,20,48,.72))}
 #menu header h1{font-size:clamp(38px,7vw,68px);line-height:1.12;font-weight:700;text-shadow:0 2px 22px rgba(4,14,36,.5)}#menu header p{font-size:clamp(15px,2vw,19px);max-width:34em;text-shadow:0 1px 10px rgba(4,14,36,.7)}
 .dock{pointer-events:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:end}
@@ -61,3 +62,4 @@ svg path,svg circle{vector-effect:none}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#feed div{opacity:1}}
 @media(max-width:760px) and (orientation:landscape){.dock{grid-template-columns:auto auto;justify-content:space-between}#shipInfo{display:none}.row{flex-wrap:nowrap;gap:7px}.row .ghost{padding:9px 11px}#ships{gap:7px}#ships button{width:84px}#route{width:calc(100vw - 408px)}#rName{font-size:13px}#crew button{width:44px}}
 @media(max-width:620px) and (orientation:landscape){#ships button b{display:none}#ships button{width:58px}#act button{width:52px;height:52px}#bFire{width:70px!important;height:70px!important}#sail{left:calc(118px + var(--sl))}#steer{width:118px}#wheel{width:96px;height:96px}#crew{left:52%}#crew button{width:36px}}
+@media(orientation:portrait){#bMute{top:158px}}

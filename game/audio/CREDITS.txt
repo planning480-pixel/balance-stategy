@@ -1,0 +1,10 @@
+NAVA BALANCE: Beyond the Storm - audio credits
+
+Music: original score composed for this game, rendered with the MuseScore General SoundFont.
+Sound effects: original, synthesised for this game.
+
+MuseScore General SoundFont (MIT). Copyright (c) 2018-2021 S. Christian Collins.
+Based on Fluid (R3) Mono GM (MIT), Copyright (c) 2014-2017 Michael Cowgill,
+and Fluid (R3) GM (MIT), Copyright (c) 2000-2002, 2008 Frank Wen.
+Includes public domain and CC0 samples: Versilian Studios Chamber Orchestra 2 CE and
+Versilian Community Sample Library (Sam Gossner and others), MuseScore Drumline (S. Christian Collins, Amir Oosman).
