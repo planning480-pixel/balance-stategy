@@ -19,7 +19,7 @@
 
 <!-- title and ship choice -->
 <section id="menu" class="screen" hidden>
-  <header><h1 class="logo" lang="en">NAVA <span>BALANCE</span><small>Beyond the Storm</small></h1><p><b>นาวาสมดุล ฝ่าพายุ 4 ลูก</b><br>ไทยเปรียบเสมือนเรือลำเล็ก คุณคือกัปตันที่พาทุกคนถึงฝั่ง</p></header>
+  <header><h1 class="logo" lang="en">NAVA <span>BALANCE</span><small>Beyond the Storm</small></h1><p><b>นาวาสมดุล ฝ่าพายุ 4 ลูก</b><br>ไทยเปรียบเสมือนเรือลำเล็ก คุณคือกัปตันที่พาทุกคนถึงฝั่ง</p><button id="bFilm" class="ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600L19 12z" fill="currentColor"/></svg>ชมทีเซอร์</button></header>
   <button id="bMute" aria-label="ปิดเสียง" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.500-4H4z" fill="#fff"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
   <button id="bBook" aria-label="สมุดความรู้"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg><span></span></button>
   <div class="dock">
@@ -27,6 +27,19 @@
     <div id="shipInfo"></div>
     <div class="row"><button id="bStart" class="cta">ออกเรือ</button><button id="bCont" class="ghost" hidden>เล่นต่อ</button><button id="bHow" class="ghost">วิธีเล่น</button><button id="bSet" class="ghost">ตั้งค่า</button></div>
   </div>
+</section>
+
+<!-- the teaser: an opening offer, then the words over the live picture -->
+<section id="tzGate" class="screen" hidden>
+  <h1 class="logo" lang="en">NAVA <span>BALANCE</span><small>Beyond the Storm</small></h1>
+  <button id="tzPlay" aria-label="ชมทีเซอร์ 30 วินาที"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.200v13.600L19 12z" fill="currentColor"/></svg></button>
+  <p>ชมทีเซอร์ 30 วินาที</p><button id="tzPass" class="ghost">ไปหน้าเกมเลย</button>
+</section>
+<section id="tz" hidden>
+  <p class="tzw"></p>
+  <div class="tze"><div class="tzt"><h2 class="logo" lang="en">NAVA <span>BALANCE</span><small>Beyond the Storm</small></h2><p>นาวาสมดุล ฝ่าพายุ 4 ลูก</p></div>
+  <div class="tzc"><p>คุณคือกัปตัน</p><p class="web">เล่นในเบราว์เซอร์ได้เลย ไม่ต้องติดตั้ง</p><div class="tzb"><button id="tzGo" class="cta">ออกเรือ</button><button id="tzRe" class="ghost">ดูอีกครั้ง</button><button id="tzHome" class="ghost">หน้าแรก</button></div></div></div>
+  <button id="tzSkip" class="ghost">ข้าม</button>
 </section>
 
 <!-- heads-up display -->

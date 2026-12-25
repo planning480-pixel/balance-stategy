@@ -6,13 +6,13 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // body part from stacked elliptical rings: [y, halfWidth, halfDepth, zOffset]
 function rings(list, seg = 10) {
-  const n = list.length, g = sheet(seg, n + 1, (u, v, i, j) => { const k = clamp(j - 1, 0, n - 1), [y, a, b, z = 0] = list[k], cap = j === 0 || j === n + 1 ? 0 : 1, t = u * TAU; return [V(Math.sin(t) * a * cap, y, Math.cos(t) * b * cap + z), u, v]; }, { flip: list[0][0] > list[n - 1][0] }); return g;
+  const n = list.length, g = sheet(seg, n + 1, (u, v, i, j) => { const k = clamp(j - 1, 0, n - 1), [y, a, b, z = 0] = list[k], cap = j === 0 || j === n + 1 ? 0 : 1, t = u * TAU; return [V(Math.sin(t) * a * cap, y, Math.cos(t) * b * cap + z), u, v]; }, { flip: list[0][0] < list[n - 1][0] }); const N = g.attributes.normal, w = seg + 1; for (let j = 0; j < n + 2; j++) { const a = j * w, b = a + seg, x = N.getX(a) + N.getX(b), y = N.getY(a) + N.getY(b), z = N.getZ(a) + N.getZ(b), l = Math.hypot(x, y, z) || 1; for (const q of [a, b]) N.setXYZ(q, x / l, y / l, z / l); } return g; // one smooth skin, no seam down the front
 }
 const PARTS = {
-  torso: () => rings([[0, 0.135, 0.095], [0.08, 0.14, 0.10], [0.2, 0.15, 0.11], [0.33, 0.185, 0.12], [0.43, 0.20, 0.115], [0.49, 0.17, 0.095], [0.525, 0.075, 0.07], [0.56, 0.058, 0.058]]),
+  torso: () => rings([[0, 0.135, 0.095], [0.08, 0.14, 0.10], [0.2, 0.15, 0.11], [0.33, 0.185, 0.12], [0.43, 0.20, 0.115], [0.49, 0.17, 0.095], [0.525, 0.075, 0.07], [0.56, 0.058, 0.058]], 12),
   pelvis: () => rings([[-0.13, 0.10, 0.09], [-0.09, 0.15, 0.115], [0, 0.152, 0.11], [0.06, 0.138, 0.098]]),
-  head: () => { const k = new Kit(); k.add('h', rings([[0, 0.052, 0.055], [0.03, 0.062, 0.075, 0.012], [0.07, 0.076, 0.092, 0.01], [0.13, 0.082, 0.1], [0.19, 0.08, 0.098], [0.235, 0.06, 0.075], [0.255, 0.03, 0.04]], 12)); k.sph('h', 0.017, 0, 0.115, 0.105, 0xffffff, 1, 1.4, 1.1, 6, 5); for (const s of [1, -1]) k.sph('h', 0.02, s * 0.085, 0.12, 0, 0xffffff, 0.5, 1.2, 0.8, 6, 5); return k.build().h; },
-  hair: () => { const k = new Kit(); k.sph('h', 0.103, 0, 0.165, -0.016, 0xffffff, 0.92, 0.98, 1.06, 12, 8); return k.build().h; },
+  head: () => { const k = new Kit(); k.add('h', rings([[0, 0.052, 0.055], [0.03, 0.062, 0.075, 0.012], [0.07, 0.076, 0.092, 0.01], [0.13, 0.082, 0.1], [0.19, 0.08, 0.098], [0.235, 0.06, 0.075], [0.255, 0.03, 0.04]], 12)); k.sph('h', 0.017, 0, 0.115, 0.105, 0xffffff, 1, 1.4, 1.1, 6, 5); for (const s of [1, -1]) { k.sph('h', 0.02, s * 0.085, 0.12, 0, 0xffffff, 0.5, 1.2, 0.8, 6, 5); k.sph('h', 0.0125, s * 0.034, 0.138, 0.094, 0x1a1210, 1.25, 0.8, 0.6, 7, 5); k.sph('h', 0.017, s * 0.035, 0.163, 0.094, 0x3a2a22, 1.2, 0.26, 0.5, 6, 4); } k.sph('h', 0.022, 0, 0.066, 0.094, 0xa86a60, 1.1, 0.26, 0.45, 7, 4); return k.build().h; },
+  hair: () => { const k = new Kit(); k.sph('h', 0.101, 0, 0.182, -0.022, 0xffffff, 0.93, 0.96, 1.1, 14, 10); return k.build().h; },
   uarm: () => rings([[0.02, 0.05, 0.05], [-0.05, 0.056, 0.055], [-0.16, 0.045, 0.045], [-0.28, 0.037, 0.037]], 8),
   larm: () => rings([[0.01, 0.037, 0.037], [-0.08, 0.039, 0.039], [-0.24, 0.026, 0.028]], 8),
   hand: () => rings([[0.01, 0.022, 0.028], [-0.05, 0.022, 0.042], [-0.10, 0.016, 0.034]], 7),
@@ -21,7 +21,7 @@ const PARTS = {
   foot: () => { const k = new Kit(); k.sph('f', 0.1, 0, -0.035, 0.05, 0xffffff, 0.46, 0.42, 1.3, 9, 6); return k.build().f; },
   ngob: () => { const k = new Kit(); k.lathe('h', [[0.30, 0.0], [0.27, 0.035], [0.15, 0.11], [0.085, 0.15], [0.075, 0.2], [0, 0.205]], 0, 0.2, 0, 0xffffff, 18); k.lathe('h', [[0, 0.14], [0.14, 0.09], [0.29, 0.0]], 0, 0.2, 0, 0x8a744a, 18); return k.build().h; },
   cap: () => { const k = new Kit(); k.cyl('h', 0.106, 0.108, 0.05, 0, 0.215, 0, 0xffffff, 14); k.cyl('h', 0.108, 0.135, 0.035, 0, 0.255, 0, 0xffffff, 16); k.cyl('h', 0.135, 0.10, 0.02, 0, 0.283, 0, 0xffffff, 16); k.sph('h', 0.09, 0, 0.198, 0.085, 0x22262e, 1.0, 0.14, 0.8, 10, 5); return k.build().h; },
-  vest: () => rings([[0.07, 0.155, 0.118], [0.2, 0.168, 0.13], [0.33, 0.203, 0.14], [0.43, 0.212, 0.133], [0.475, 0.175, 0.108]]),
+  vest: () => rings([[0.07, 0.155, 0.118], [0.2, 0.168, 0.13], [0.33, 0.203, 0.14], [0.43, 0.212, 0.133], [0.475, 0.175, 0.108]], 12),
 };
 const PER = { uarm: 2, larm: 2, hand: 2, thigh: 2, shin: 2, foot: 2 };
 let GEO = null;
@@ -62,9 +62,10 @@ export class Crew {
       else if (a === 'haul') { const w = t * 3.1, s = Math.sin(w); lean = -0.20 + s * 0.14; aL = [-1.5 + s * 0.5, 0.05, 0.5 + s * 0.4]; aR = [-1.5 - s * 0.5, 0.05, 0.5 - s * 0.4]; lL = [-0.35, 0.35]; lR = [0.25, 0.3]; drop = 0.10; hx = -0.3; hy = 0; }
       else if (a === 'spy') { lean = -0.02; aL = [-1.7, 0.35, 1.25]; aR = [-1.55, 0.25, 0.7]; hy = 0; hx = -0.05; }
       else if (a === 'care') { lean = 0.42 + Math.sin(t * 1.6) * 0.06; aL = [-0.95, 0.15, 0.5]; aR = [-0.85 + Math.sin(t * 2.2) * 0.2, 0.15, 0.6]; drop = 0.16; lL = [-0.6, 0.85]; lR = [-0.2, 0.5]; hx = 0.1; hy = 0; }
+      else if (a === 'kneel') { const w = Math.sin(t * 1.7); drop = 0.42; lean = 0.34 + w * 0.03; aL = [-1.12 + w * 0.08, 0.12, 0.45]; aR = [-0.95 - w * 0.10, 0.16, 0.55]; lL = [-1.45, 1.75]; lR = [0.15, 1.75]; hx = 0.05; hy = 0; tw = 0; }
       else if (a === 'cheer') { const w = Math.sin(t * 6); aL = [-2.7 + w * 0.2, 0.35, 0.25]; aR = [-2.7 - w * 0.2, 0.35, 0.25]; lean = -0.05; yOff = Math.max(0, w) * 0.07; }
       else if (a === 'sit') { drop = 0.45; lL = [-1.5, 1.45]; lR = [-1.45, 1.4]; aL = [-0.6, 0.1, 0.7]; aR = [-0.6, 0.1, 0.7]; }
-      else if (a === 'swim') { const w = Math.sin(t * 5); yOff = -1.12 + Math.sin(t * 2) * 0.06; lean = -0.12; aL = [-2.6 + w * 0.35, 0.5, 0.2]; aR = [-2.3 - w * 0.35, 0.5, 0.35]; lL = [-0.3 + w * 0.3, 0.5]; lR = [-0.3 - w * 0.3, 0.5]; hx = -0.35; hy = Math.sin(t * 1.3) * 0.5; }
+      else if (a === 'swim') { const w = Math.sin(t * 5); yOff = -1.12 + Math.sin(t * 2) * 0.06; lean = -0.12; aL = [-2.6 + w * 0.35, 0.5, 0.2]; aR = [-2.3 - w * 0.35, 0.5, 0.35]; lL = [-1.5 + w * 0.2, 2.3]; lR = [-1.5 - w * 0.2, 2.3]; hx = -0.35; hy = Math.sin(t * 1.3) * 0.5; }
       if (storm > 0.25 && a !== 'swim' && a !== 'walk') { const k = clamp((storm - 0.25) * 1.3); if (a === 'idle') { drop += 0.30 * k; lL = [lL[0] - 0.75 * k, lL[1] + 1.15 * k]; lR = [lR[0] - 0.55 * k, lR[1] + 1.0 * k]; lean += 0.35 * k; aL = [lerp(aL[0], -1.1, k), 0.25, lerp(aL[2], 0.9, k)]; aR = [lerp(aR[0], -1.2, k), 0.25, lerp(aR[2], 0.7, k)]; hx -= 0.2 * k; } spread += 0.06 * k; }
       if (deckY) { const c = Math.cos(p.yaw), s = Math.sin(p.yaw); lz += (-sway.r * c - sway.p * s) * 0.7; lean += (-sway.p * c + sway.r * s) * -0.7; }
       const H = p.h; this.j(R, Crew.I ??= new THREE.Matrix4(), p.x, p.y + yOff * H, p.z, 0, p.yaw, 0); R.scale(Crew.SC ? Crew.SC.set(H, H, H) : (Crew.SC = V(H, H, H)));

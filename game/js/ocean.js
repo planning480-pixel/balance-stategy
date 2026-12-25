@@ -21,7 +21,7 @@ export class Ocean {
     this.whirl.forEach((w) => w.set(0, 1e6, 10, 0)); this.hullB.forEach((h) => h.set(1, 1, 0, 0)); this.hullA.forEach((h) => h.set(1e6, 1e6, 1, 0)); this.oil.forEach((o) => o.set(1e6, 1e6, 1, 0)); this.isle.forEach((o) => o.set(1e6, 1e6, 1, 0)); this.rogueP.forEach((o) => o.set(0, 10, 100, 0));
     const ua = (a) => uniformArray(a, 'vec4');
     this.u = { rogue: ua(this.rogue), rogueP: ua(this.rogueP), whirl: ua(this.whirl), hullA: ua(this.hullA), hullB: ua(this.hullB), hullC: ua(this.hullC), oil: ua(this.oil), isle: ua(this.isle), em0: ua(this.em0), em1: ua(this.em1),
-      cam: uniform(new THREE.Vector2()), time: uniform(0), deep: uniform(new THREE.Vector3(0.0, 0.05, 0.09)), scat: uniform(new THREE.Vector3(0.02, 0.24, 0.26)), shallow: uniform(new THREE.Vector3(0.05, 0.55, 0.52)), sunDir: uniform(new THREE.Vector3(0, 1, 0)), sunCol: uniform(new THREE.Vector3(1, 1, 1)), rain: uniform(0), foamAmt: uniform(1), variance: uniform(0.02), wakeO: uniform(new THREE.Vector2()), wakeShift: uniform(new THREE.Vector2()), dt: uniform(0.016), waveH: uniform(1), lamp: uniform(new THREE.Vector4(0, 0, 0, 0)), lampCol: uniform(new THREE.Vector3(1, 0.6, 0.25)), glow: uniform(new THREE.Vector3(0, 0, 0)) };
+      cam: uniform(new THREE.Vector2()), time: uniform(0), deep: uniform(new THREE.Vector3(0.0, 0.05, 0.09)), scat: uniform(new THREE.Vector3(0.02, 0.24, 0.26)), shallow: uniform(new THREE.Vector3(0.05, 0.55, 0.52)), sunDir: uniform(new THREE.Vector3(0, 1, 0)), sunCol: uniform(new THREE.Vector3(1, 1, 1)), rain: uniform(0), cut: uniform(99), foamAmt: uniform(1), variance: uniform(0.02), wakeO: uniform(new THREE.Vector2()), wakeShift: uniform(new THREE.Vector2()), dt: uniform(0.016), waveH: uniform(1), lamp: uniform(new THREE.Vector4(0, 0, 0, 0)), lampCol: uniform(new THREE.Vector3(1, 0.6, 0.25)), glow: uniform(new THREE.Vector3(0, 0, 0)) };
     this.foamTex = foamTexture(512);
     this._wake(); this._mesh();
   }
@@ -101,7 +101,7 @@ export class Ocean {
           const lx = d.x.mul(a.z).sub(d.y.mul(a.w)).toVar(), lz = d.x.mul(a.w).add(d.y.mul(a.z)).toVar(), t = tclamp(lz.div(b.x), -1, 1).toVar();   // lz: + toward the bow
           const w = select(t.greaterThan(0), pow(max(float(1).sub(pow(max(t, 1e-3), 2.4)), 0), 0.78), float(1).sub(b.z.mul(pow(max(t.negate(), 1e-3), 2.6)))).mul(b.y).toVar();
           const side = abs(lx).sub(w).toVar(), end = abs(lz).sub(b.x), sd = max(side, end).toVar(), deck = c.x.add(c.y.mul(lx)).add(c.z.mul(lz)).add(t.mul(t).mul(c.w));
-          If(sd.lessThan(-0.10).and(P.y.greaterThan(deck.sub(0.55))), () => { Discard(); });
+          If(sd.lessThan(-0.10).and(P.y.greaterThan(deck.sub(0.55))).and(P.y.lessThan(deck.add(U.cut))), () => { Discard(); });
           If(sd.lessThan(hullD), () => { hullD.assign(sd); hullSpd.assign(b.w); hullT.assign(t); });
         });
       });
